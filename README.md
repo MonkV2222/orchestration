@@ -12,11 +12,13 @@ The fictional [instance templates](docs/examples/README.md) illustrate those ove
 
 The companion repository [superloop-tools](https://github.com/coraxloop/superloop-tools) implements the tooling that reads these documents' labels and maps. Orchestration supplies the rules and shapes; its instance templates show how to supply the values for a particular installation.
 
+[Report a problem with a rule or suggest a change](CONTRIBUTING.md).
+
 Slice workers start with the contributing guide (`guide:contributing:orchestration`), then read the backlog and its priorities register.
 
 ## Checking the documents · `sec:publicorchestration:checking-the-documents`
 
-The linter from `superloop-tools` checks the label discipline: every label has one mint, every citation resolves, and document headings conform to their declared environment kinds. The repository's declarations also account for its files and check that the assembled specification agrees with its parts.
+[superloop-lint](https://github.com/coraxloop/superloop-lint) is a separate project. It checks the label discipline: every label has one mint, every citation resolves, and document headings conform to their declared environment kinds. The repository's declarations also account for its files and check that the assembled specification agrees with its parts.
 
 The burn input is optional. A public consumer can configure with ``meson setup BUILDDIR`` and run ordinary lint checks without an estate burn register. Supplying ``-Dburn_input=PATH`` selects public-pack checks using that external input. Configure reports `Lint mode: ordinary (no burn input supplied)` or `Lint mode: public-pack (external burn input supplied)`; the message does not disclose the supplied path or contents. An ordinary-mode pass does not establish the instance's burn-value check.
 

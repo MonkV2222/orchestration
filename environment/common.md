@@ -20,7 +20,7 @@ Keep the working process's own names out of text read beyond it, that is a produ
 
 **Rule (Public text travels with the product)** · `rule:environment:public-text-describes-no-installation`
 
-Would public files, commit messages and forge posts stay true and safe on another installation of this version? Each instance’s facts belong in its private records. Give limits and fixes. Keep test conditions and each measurement’s scope and date. The publisher may be named. Names of loops, people and machines stay out until the owner decides. In doubt take the higher row.
+Would public files, commit messages and forge posts stay true and safe on another installation of this version? Each instance’s facts belong in its private records. Give limits and fixes. Keep test conditions and each measurement’s scope and date. You may name the publisher and credit a sender who agrees. Leave out other names of people, loops and machines until the owner decides. In doubt take the higher row.
 
 |Risk|Action|
 |----|------|

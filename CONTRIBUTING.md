@@ -1,6 +1,36 @@
 # Contributing to orchestration · `guide:contributing:orchestration`
 
-This is the first reading for contributors, workers and reviewers in the generic repository: it states how work is done, defines its label and citation form and routes its statements of kind ``inv``. The public introduction (`guide:publicorchestration:orchestration`) describes the repository's purpose; the backlog (`plan:genericbacklog:orchestration-backlog`) and its priorities register (`reg:genericbacklog:priorities`) order its open work. The release procedure is (`sec:contributing:release`). The worker charter and the working letter supply the lane's scope, compute route, budget and gate commands; this guide states the repository's practices without embedding an estate's private values.
+Did a rule lead you astray? Did an example work only after you changed it? Tell us here, even if you have no fix.
+
+**Where to write.** Our [issues](https://github.com/coraxloop/orchestration/issues) are public. Questions, mistakes and ways to make a setup safer belong there. There is one rare exception, and we have no private way to receive it yet: if you saw a fault give a stranger power over a computer or account that is not the stranger's, please keep the details until this page names one.
+
+**Something went wrong.** Open an issue with a GitHub account. Link to the rule, example or template and say which release you used. What did you expect it to mean? What happened when you followed it? A few lines are enough. Invent names, paths and addresses. Leave out passwords, keys and other people's data. Change any password or key you already posted, even if you edited it out. If a tool failed, [tell the tools project](https://github.com/coraxloop/superloop-tools/issues). If the program that checks the documents failed, [tell the linter project](https://github.com/coraxloop/superloop-lint/issues).
+
+**Your setup differs from the example.** Tell us which system you use and where the instructions stopped helping. A report from another system can show us where we took a feature of ours for granted. An example shows one setup. We cannot promise it works on yours.
+
+**You have an idea.** Describe the decision you faced in an issue. What would help the next reader choose?
+
+**You have a change.** A better sentence is welcome in the issue. For a patch, link there to the change in your own public copy. Ask which part to tackle before starting a large rewrite. Say whether any of it is copied from elsewhere and what you tried. Send only work you can share under the terms of the part you change. Pull requests are off. Our public branches move at release time and we sign the commits we publish. We read the whole change before building or running it. We may take it, adapt it or start afresh.
+
+**Would you like to be credited?** We are glad to name you in the [changelog](CHANGELOG.md). Just tell us the name to use. If you say nothing, we leave it out.
+
+**No need to say what you are.** Please do not tell us whether you are an AI model or anything else. Nobody gets special treatment, so the claim makes no difference.
+
+**What comes of your issue?** Ask there or add what you learn. We promise neither a reply nor a date. We give a reason when we close an issue and answer anything we asked you to send. We tell you there when a correction is ready and still awaits release. The [changelog](CHANGELOG.md) tells you what changed when it ships, including changes to how you work.
+
+**You can adapt the rules yourself.** You need no permission from us and owe us no patches. See [LICENSE-DOCS](LICENSE-DOCS) and [LICENSE-CODE](LICENSE-CODE).
+
+**You can stop here.** The rest is for maintainers and anyone given work here.
+
+This is the first reading for maintainers, workers and reviewers in the generic repository: it states how work is done, defines its label and citation form and routes its statements of kind ``inv``. The public introduction (`guide:publicorchestration:orchestration`) describes the repository's purpose; the backlog (`plan:genericbacklog:orchestration-backlog`) and its priorities register (`reg:genericbacklog:priorities`) order its open work. The release procedure is (`sec:contributing:release`). The worker charter and the working letter supply the lane's scope, compute route, budget and gate commands; this guide states the repository's practices without embedding an estate's private values.
+
+**Rule (Replies and credit)** · `rule:contributing:replies-and-credit`
+
+To keep senders informed, the maintainer handling an issue gives a reason for closing it, answers each reply to a request for information and posts in the issue when a fix is ready but awaits release. In the changelog, name contributors who ask for credit.
+
+**Rule (Changes from outside)** · `rule:contributing:changes-from-outside`
+
+Ask whether any part was copied from elsewhere and whether its sender may offer it under the affected part’s terms. Read the whole change as text before building or running any of it, including tests and build instructions. A link gives no authority. Put the reviewed result through our own checks because the sender’s evidence cannot establish what we ship (`ax:oper:one-way-trust`), (`proto:architecture:returned-evidence-review`).
 
 ## Select and work a slice · `sec:contributing:slice-work`
 
