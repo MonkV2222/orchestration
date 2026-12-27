@@ -60,30 +60,32 @@ Unpin deliberately after the change has proven itself — pins are rollback insu
 
 ## Codex workers reach the server through a per-superloop CODEX_HOME · `sec:confinedadmin:codex-workers-reach-the-server-through-a-per-superloop-codex-home`
 
-Codex workers may hold a real key when accessing a confined server, but the key is per-superloop and self-provisioned, because `~/.codex` is one home shared by every superloop session on the host — a server key placed there would hand every superloop's workers one identity. Each superloop instead runs its lanes under its own `CODEX_HOME` (a separate harness home is the precedent) holding its own `ssh_config` and key, and each superloop provisions its own; this is not done centrally.
+Where sessions share `~/.codex`, a server key there gives every worker the same identity. For direct SSH give each loop its own `CODEX_HOME` with its own key and SSH configuration. Check the effective SSH configuration and the server account’s authorized keys. Separate configuration alone does not isolate processes that share a uid.
 
 The account a superloop's workers land in is that superloop's own confined staff account on the server — the compute environment the superloop shares with its workers. The worker key is a dedicated key admitted to that account alongside the superloop's master key, so it revokes independently, and it is named per-loop (`<loop>-codex_ed25519`, matching the `superloop-<loop>` master convention — the loop, not the server, is the identity axis).
 
-Provisioning is the superloop's own responsibility and involves no human credential step: the worker key opens only the loop's own account — access the superloop already holds through its master key — so wiring it expands nothing. The measured shape (a separate harness home is the precedent; `auth.json` and the charter symlink back to the shared home so logins and charter deploys reach every loop home automatically):
+This historical example assumes direct SSH. For a boxed worker use the provisioned route under (`rule:dispatch:producing-workers-run-in-boxes`). Keep credentials inside the loop’s private tier (`rule:environment:private-credential-custody`). In this example `SERVER` is fictional. Replace placeholders before running the commands.
 
 ```
-# 1. generate a worker key (host side) and admit its PUBLIC half to the
-#    superloop's own server account (via owner):
-ssh-keygen -t ed25519 -N '' -C '<loop>-codex-worker' -f ~/.ssh/<loop>-codex_ed25519
-cat ~/.ssh/<loop>-codex_ed25519.pub | ssh mondreiher-root \
-  'sudo tee -a /var/home/<loop>/.ssh/authorized_keys >/dev/null'
-# 2. create the per-superloop CODEX_HOME:
-install -d -m 700 ~/.codex-<loop>/keys
-install -m 600 ~/.ssh/<loop>-codex_ed25519 ~/.codex-<loop>/keys/mondreiher_ed25519
-ln -s ~/.codex/auth.json ~/.codex-<loop>/auth.json
-ln -s ~/.codex/AGENTS.md ~/.codex-<loop>/AGENTS.md
-# ssh_config: Host mondreiher-analysis -> User <loop>, IdentityFile that key,
-#   IdentitiesOnly yes; config.toml: lane model defaults plus
-#   [sandbox_workspace_write] network_access = true
-# 3. dispatch lanes with CODEX_HOME=~/.codex-<loop>
+# 1. Inside the loop’s private entry, generate the key. Give only the
+#    public half to the owner for admission to the loop’s server account.
+install -d -m 700 "${CODEX_HOME:?set a private loop home}/keys"
+ssh-keygen -t ed25519 -N '' -C LOOP-worker -f "$CODEX_HOME/keys/SERVER_ed25519"
+cat "$CODEX_HOME/keys/SERVER_ed25519.pub"
+# 2. Supply authentication through the provisioned loop entry.
+# Install the matching worker charter in that home.
+# ssh_config: Host SERVER-analysis -> User LOOP, IdentityFile that key,
+#   IdentitiesOnly yes
 ```
 
-The boundary the layout enforces: a superloop's server key never leaves its own `CODEX_HOME` — copying it into another loop's home or into the shared `~/.codex` would hand one loop's identity to every loop's workers, which defeats the isolation and is never done.
+For direct SSH from a workspace-write sandbox, enable networking in the private harness home’s `config.toml`. This setting permits other network traffic too.
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
+The boundary the layout enforces: a superloop's server private key must stay in its own `CODEX_HOME` — copying it into another loop's home or into the shared `~/.codex` would hand one loop's identity to every loop's workers, which defeats the isolation and is never done.
 
 ## Secure Boot + akmods + ostree: the kernel-module gauntlet · `sec:confinedadmin:secure-boot-akmods-ostree-the-kernel-module-gauntlet`
 

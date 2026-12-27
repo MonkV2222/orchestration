@@ -22,7 +22,7 @@ The system to be specified is the orchestration of dispatched worker lanes acros
 
 **Invariant (Authority remains layered)** · `inv:spec:layered-authority`
 
-The specification must preserve the deployed authority split. Machine facts and universal build constraints come from the global machine rules; orchestration policy comes from `ORCHESTRATION.md`; a worker receives its harness charter plus its brief; server facts and the lane wrapper contract come from `local/servers.md`; and executable behavior comes from the deployed helpers. The specification may reconcile these sources, but must not flatten them into one instruction audience or make a lower layer authoritative for a higher one.
+The specification must preserve the deployed authority split. Machine facts and universal build constraints come from the global machine rules; orchestration policy comes from `ORCHESTRATION.md`; a worker receives its harness charter plus its brief; server facts and the lane wrapper contract come from the private server register; and executable behavior comes from the deployed helpers. The specification may reconcile these sources, but must not flatten them into one instruction audience or make a lower layer authoritative for a higher one.
 
 **Invariant (Two harnesses, one evidence path)** · `inv:spec:two-harnesses-one-evidence-path`
 
@@ -34,11 +34,11 @@ The following are candidate authored parts and candidate benchmark documents. Ea
 
 **Part (Architecture and authority)** · `part:spec:architecture`
 
-Candidate `docs/spec/architecture.md` defines actors, trust domains, instruction audiences, the two harness boundaries, ownership of mutable state, and the host/server authority direction. Its primary sources are the deployed global machine rules, `ORCHESTRATION.md`, `local/servers.md`, the Codex worker charter, and the instruction-surface account in the Codex integration runbook.
+Candidate `docs/spec/architecture.md` defines actors, trust domains, instruction audiences, the two harness boundaries, ownership of mutable state, and the host/server authority direction. Its primary sources are the global machine rules, `ORCHESTRATION.md`, the private server register, the Codex worker charter, and the instruction-surface account in the harness runbook.
 
 **Part (Dispatch and supervision)** · `part:spec:dispatch`
 
-Candidate `docs/spec/dispatch.md` specifies worker selection, explicit model and reasoning declarations, read-back gating, normal and degraded rosters, heartbeat supervision, stall recovery, log-eater replacement, and terminal conditions. Its primary sources are the worker-dispatch, degraded-mode, heartbeat, watchdog, and sub-harness sections of `ORCHESTRATION.md`, together with the measured lifecycle in the Codex integration runbook.
+Candidate `docs/spec/dispatch.md` specifies worker selection, explicit model and reasoning declarations, read-back gating, normal and degraded rosters, heartbeat supervision, stall recovery, log-eater replacement, and terminal conditions. Its primary sources are the worker-dispatch, degraded-mode, heartbeat, watchdog, and sub-harness sections of `ORCHESTRATION.md`, together with the lifecycle contract in the harness runbook.
 
 **Part (Hook state machines)** · `part:spec:hooks`
 
@@ -50,7 +50,7 @@ Candidate `docs/spec/lanes.md` specifies fresh launch, gated resume, work and ve
 
 **Part (Server execution and trust)** · `part:spec:server`
 
-Candidate `docs/spec/server.md` specifies account isolation, ephemeral bootstrap, shared toolchains, per-loop work and cache locations, the git-hub flow, server-first computation, run-wrapper evidence, space reporting, and the rule that returned server material is data until reviewed. Its primary sources are `local/servers.md`, the server-operations and trust-boundary sections of `ORCHESTRATION.md`, `lane-verify`, and the global build-priority and toolchain rules.
+Candidate `docs/spec/server.md` specifies account isolation, ephemeral bootstrap, shared toolchains, per-loop work and cache locations, the git-hub flow, server-first computation, run-wrapper evidence, space reporting, and the rule that returned server material is data until reviewed. Its primary sources are the private server register, the server-operations and trust-boundary sections of `ORCHESTRATION.md`, `lane-verify`, and the global build-priority and toolchain rules.
 
 **Part (Command and output contracts)** · `part:spec:output`
 

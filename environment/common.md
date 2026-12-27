@@ -18,6 +18,16 @@ Rules and internal documents are stated timelessly and on their merits. Git's au
 
 Keep the working process's own names out of text read beyond it, that is a product repository's tracked files, commit subjects and bodies, and forge issues, comments and pull requests: lane, run, round and step names, such as those in a worker's brief and lane branch, review-finding, diagnostic-run, gate and candidate identifiers, and pointers such as "the previous sweep". Name a change by what it does, a commit id or a label, and keep a measured result as evidence with its scope, date and commit, because a process name identifies scheduling rather than work: it goes stale with its round, and an outside reader learns from it how a private process runs, not what changed. Such names belong in the process's correspondence (letters, briefs and reports) and in records whose subject is the process (run ledgers, gate logs and an instance's operations records), as data like a measurement's date (`prin:environment:timeless-on-its-merits`); a name that is part of the product itself, such as a program's diagnostic code or a fixture named for what it reproduces, is not a process name.
 
+**Rule (Public text travels with the product)** · `rule:environment:public-text-describes-no-installation`
+
+Would public files, commit messages and forge posts stay true and safe on another installation of this version? Each instance’s facts belong in its private records. Give limits and fixes. Keep test conditions and each measurement’s scope and date. The publisher may be named. Names of loops, people and machines stay out until the owner decides. In doubt take the higher row.
+
+|Risk|Action|
+|----|------|
+|Critical|Secret or access detail. Stop. Push nothing. Tell your loop’s session. Do not use or change the credential.|
+|Major|Facts of one installation, even protection gaps or identifying clues. Remove before pushing.|
+|Minor|Incidental dates and counts. Edit on touch.|
+
 **Principle (Testing serves the product)** · `prin:environment:testing-serves-the-product`
 
 The working product is the destination; testing is continuing work in its service. Good, refactored code and a sound architecture are fundamentally more important than a full test bed. Code review, labelled review reasoning beside the code and appropriate debug assertions can give significant confidence alongside tests. The preferred degree of confidence is a product design choice; its owner decides whether and how to state it in the product's repository. Concept and design work selects the minimal focused testing that gives basic confidence in the changed function before implementation begins; every further chapter of testing is backlog work, and that backlog never ends. The test harness is part of the design; an ad hoc testing layer is debt. This principle changes neither a product contract nor an adopted gate by implication.

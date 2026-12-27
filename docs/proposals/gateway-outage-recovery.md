@@ -4,11 +4,11 @@ Reading order and parent: (`guide:docnav:proposals`).
 
 The agent-side watching and waiting recipes retained below, including fresh-agent, never-resume, listener and session-side polling instructions, are superseded by (`proto:dispatch:log-eater-callback`) and (`proto:dispatch:heartbeat-supervision`); program interfaces, historical observations and quoted former instructions remain as recorded.
 
-Status: RATIFIED and IMPLEMENTED — the three-lane split landed, the deployed gateway answers schema two, and the closing outage drill (2026-08-28) verified parking, crash detection, single relaunch with reconciliation, once-only execution of the original sequence, the deregistration guard, explicit abandonment, and clean shutdown end to end on the deployed binary. All five owner questions were resolved per the document's recommendations: expiry only by explicit abandon or lane closeout; the five-second heartbeat cadence with fifteen-second stale threshold; the narrow sequence-stable per-proposal projection; schema-two cutover by draining schema-one lanes where practical and explicitly rebriefing the remainder; deregistration refusing open proposals. This document is a recovery-semantics addendum to the ratified lane gateway design; the three-lane implementation split below governs the in-flight work.
+Status: RATIFIED and IMPLEMENTED. A schema-two outage drill verified parking, crash detection, reconciliation after a single restart, once-only execution, refusal to deregister, explicit abandonment and clean shutdown. All five owner questions were resolved per the document's recommendations: expiry only by explicit abandon or lane closeout; the five-second heartbeat cadence with fifteen-second stale threshold; the narrow sequence-stable per-proposal projection; schema-two cutover by draining schema-one lanes where practical and explicitly rebriefing the remainder; deregistration refusing open proposals. This document is a recovery-semantics addendum to the ratified lane gateway design; the three-lane implementation split below governs implementation.
 
 ## Purpose, evidence, and boundary · `sec:gatewayrecovery:purpose-evidence-and-boundary`
 
-Backlog entry 22 records a roughly six-hour approval-path outage in which nine consecutive tier-three proposals each reached a registered 1,800-second timeout while the orchestrator was absent, after which the serve loop died and stopped consuming requests. The lane kept polling and retrying correctly; the gateway converted absence into destructive expiry, exposed no dependable daemon-health signal, and collapsed policy denial and unattended timeout into the same lane-visible verdict.
+If timeout destroys a proposal while the orchestrator is away, the worker cannot tell absence from refusal. Test daemon health separately because a dead consumer can leave the worker polling indefinitely.
 
 This proposal is a recovery-semantics addendum to the ratified mirror and three-tier gateway design. It preserves exact-argv approval, worker credential isolation, one-way host-to-server trust, gateway writes confined to `.lane/`, single-writer tracked trees, append-only audit evidence, and the final orchestrator gate of record.
 
@@ -110,7 +110,7 @@ A successful new start does not delete an older crash report. The `pid` and `sta
 
 ### Probe and restart discipline · `sec:gatewayrecovery:probe-and-restart-discipline`
 
-The orchestrator must keep the chained proposals waiter described in the current incident mitigation: it polls `lane-gateway proposals` about every 20 seconds for a bounded task lifetime, reports a nonempty queue by task callback, and is replaced immediately whenever the waiter exits. Scheduled orchestrator wakeups are not an approval transport.
+The orchestrator must keep the chained proposals waiter: it polls `lane-gateway proposals` about every 20 seconds for a bounded task lifetime, reports a nonempty queue by task callback, and is replaced immediately whenever the waiter exits. Scheduled orchestrator wakeups are not an approval transport.
 
 On every orchestrator heartbeat tick, and on every waiter callback, the session checks the fixed shutdown flag first. If shutdown is requested, a stopped or absent daemon is expected and no relaunch occurs; otherwise the session reads the heartbeat, checks that `heartbeat_unix_ms` is no older than three configured cadences, and verifies that the recorded pid still names the tracked `lane-gateway serve` process.
 
@@ -233,7 +233,7 @@ Lane three, deployment contract: after both code lanes are green and imported, u
 
 ## Owner questions · `sec:gatewayrecovery:owner-questions`
 
-1. Ratify explicit abandon and lane closeout as the only transitions to `expired`, with the soft lane budget continuing to report overrun but never destroying a parked proposal; this proposal recommends yes because another automatic lifetime repeats the measured failure mode.
+1. Ratify explicit abandon and lane closeout as the only transitions to `expired`, with the soft lane budget continuing to report overrun but never destroying a parked proposal; this proposal recommends yes because another automatic lifetime repeats the same loss of pending decisions.
 
 2. Ratify the five-second heartbeat cadence and fifteen-second stale threshold; this proposal recommends yes as a small fixed-state write rate with far lower frequency than the existing 500-millisecond polling while detecting death within one orchestrator probe.
 
