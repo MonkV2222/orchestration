@@ -102,6 +102,9 @@ pattern = "README.md"
 pattern = "CONTRIBUTING.md"
 
 [[include.rows]]
+pattern = "SECURITY.md"
+
+[[include.rows]]
 pattern = "adr/011-environment-kinds.md"
 
 [[include.rows]]
@@ -418,7 +421,7 @@ licence_code = "LICENSE-CODE"
 licence_docs = "LICENSE-DOCS"
 name = "orchestration"
 readme = "README.md"
-version = "0.11.1"
+version = "0.11.2"
 
 [[include.rows]]
 pattern = "docs/examples/rulebooks/claude.md"

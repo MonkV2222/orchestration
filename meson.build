@@ -1,4 +1,4 @@
-project('orchestration', version: '0.11.1', meson_version: '>=1.12.0')
+project('orchestration', version: '0.11.2', meson_version: '>=1.12.0')
 
 source_root = meson.project_source_root()
 build_root = meson.project_build_root()
@@ -46,7 +46,7 @@ endif
 
 # Generated output uses build-sync's non-Cargo version authority.
 script_version_roster = {
-  'share/orchestration/labels.toml': ['', '0.11.1', 'orchestration'],
+  'share/orchestration/labels.toml': ['', '0.11.2', 'orchestration'],
 }
 assert(script_version_roster['share/orchestration/labels.toml'][1] == meson.project_version(), 'labels export version must equal the project version')
 labels_program = '{"kind":"program","identity":"share/orchestration/labels.toml","output":"labels.toml","package":"orchestration","form":"shell","version_authority":"meson.build:script_version_roster","version":"@0@","release_group":"orchestration"}'.format(meson.project_version())
@@ -83,7 +83,7 @@ linter_paths = [
   '.linter/shape.toml',
   'docs/public/unpublished-labels.toml',
 ]
-root_paths = ['.gitignore', 'CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'LICENSE-CODE', 'LICENSE-DOCS', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'maps/generic-map.toml', 'public-set.toml', 'tests/test_labels_record.py', 'tests/test_rulebook_render.py']
+root_paths = ['.gitignore', 'CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'LICENSE-CODE', 'LICENSE-DOCS', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'maps/generic-map.toml', 'public-set.toml', 'tests/test_labels_record.py', 'tests/test_rulebook_render.py']
 example_subject_paths = []
 example_relative_subjects = []
 foreach path : example_names_paths
@@ -96,7 +96,7 @@ foreach name : example_names
     example_relative_subjects += name.replace('examples/', '')
   endif
 endforeach
-prose_paths = adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md']
+prose_paths = adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['CHANGELOG.md', 'environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md']
 foreach path : example_subject_paths
   if path.endswith('.md')
     prose_paths += path
@@ -131,7 +131,7 @@ foreach path : linter_paths
   project_inputs += files(path)
   export_inputs += files(path)
 endforeach
-foreach path : adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md']
+foreach path : adr_names_paths + spec_names_paths + docs_top_names_paths + coreos_names_paths + reference_names_paths + proposal_names_paths + ['environment/common.md', 'environment/claude.md', 'environment/antigravity.md', 'ORCHESTRATION.md', 'operations.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md']
   export_inputs += files(path)
 endforeach
 foreach path : spec_names_paths + ['docs/spec.md']

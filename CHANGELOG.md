@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-27
+
+### Changed
+
+- The [contributing guide](CONTRIBUTING.md) now opens with how to report a fault, suggest a change or offer a fix, and what happens next. [SECURITY.md](SECURITY.md) explains when to write privately and what to leave out. If you want credit in the changelog, tell us the name to use, even for a private fix.
+- Where the estate writes a public repository’s contributing guide, it must open with six answers (`req:dispatch:contributing-guide`). Tell visitors where to write, what to include, how to report safely, what happens next, how you accept code and what they can expect on another system. State which branches receive changes and whether published commits are signed.
+- When a fix ships, the release procedure (`alg:contributing:release`) asks us to say in the changelog what was wrong and what the user should do.
+- Compatibility: if your loop writes a public repository’s guide, add the six answers now. You can start before the owner decides what to promise. Write “not decided yet” for open questions. If posting could put someone at risk and there is no private route, ask visitors to keep the details until the guide names one. Reinstall the generic rules to refresh the specification, common environment and label export. Render each harness environment file again so every session knows it may credit a sender who agrees. Read the security guide in the released source tree. The install map does not copy it.
+
 ## [0.11.1] - 2026-12-27
 
 ### Changed
@@ -369,7 +378,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/coraxloop/orchestration/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/coraxloop/orchestration/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/coraxloop/orchestration/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/coraxloop/orchestration/compare/v0.10.1...v0.10.2
