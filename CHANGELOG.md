@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-27
+
 ### Changed
 
 - Add a common rule for every loop: public text must stay true and safe on another installation (`rule:environment:public-text-describes-no-installation`). Compatibility: refresh the label export and render the environment file of every harness again because every session loads it. Apply the rule to new public text and commit messages. In this repository, a reviewer checks each landing and a reader other than the author reviews the changes before release (`alg:contributing:release`).
@@ -367,7 +369,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/coraxloop/orchestration/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/coraxloop/orchestration/compare/v0.10.2...v0.11.0
 [0.10.2]: https://github.com/coraxloop/orchestration/compare/v0.10.1...v0.10.2
 [0.10.1]: https://github.com/coraxloop/orchestration/compare/v0.10.0...v0.10.1
