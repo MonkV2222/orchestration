@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Explain how to check registry permissions, distinguish a missing grant from an uplink outage and tell a finished step from a stalled one (`scenario:lanes:stalled-step`). The direct SSH example uses a private harness home. Compatibility: use the provisioned route for boxed workers. Existing labels still resolve.
+
 ## [0.11.0] - 2026-12-26
 
 ### Changed
