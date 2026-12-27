@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Add a common rule for every loop: public text must stay true and safe on another installation (`rule:environment:public-text-describes-no-installation`). Compatibility: refresh the label export and render the environment file of every harness again because every session loads it. Apply the rule to new public text and commit messages. In this repository, a reviewer checks each landing and a reader other than the author reviews the changes before release (`alg:contributing:release`).
+
 - Explain how to check registry permissions, distinguish a missing grant from an uplink outage and tell a finished step from a stalled one (`scenario:lanes:stalled-step`). The direct SSH example uses a private harness home. Compatibility: use the provisioned route for boxed workers. Existing labels still resolve.
 
 ## [0.11.0] - 2026-12-26

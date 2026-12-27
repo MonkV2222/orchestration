@@ -18,7 +18,7 @@ Plan for boxed producing workers, with an exception for an in-harness subagent o
 
 **Convention (Status grammar)** · `conv:genericbacklog:status-grammar`
 
-Every item opens with one of three statuses in bold, followed by the evidence for it, so a reader can triage by the first word and grep it: **OPEN** for work not started or whose remainder is unscheduled, with whatever part landed stated; **ACTIVE** for work a lane carries now; and **PARKED** for a deliberate deferral carrying its reason and revisit condition. A status changes when its evidence does, and the evidence that changed it is stated in the same paragraph; the earlier status and its text stay beneath. These are the open statuses of the estate backlog's grammar, ``conv:backlog:status-grammar``, whose closed statuses, DONE, CLOSED and SUPERSEDED, are the words of private records; this repository does not import the estate's corpus, so the grammar is stated here rather than cited.
+Every item opens with one of three statuses in bold, followed by the evidence for it, so a reader can triage by the first word and grep it: **OPEN** for work not started or whose remainder is unscheduled, with whatever part landed stated; **ACTIVE** for work a lane carries now; and **PARKED** for a deliberate deferral carrying its reason and revisit condition. A status changes when its evidence does, and the evidence that changed it is stated in the same paragraph; the earlier status and its text stay beneath without local evidence. These are the open statuses of the estate backlog's grammar, ``conv:backlog:status-grammar``, whose closed statuses, DONE, CLOSED and SUPERSEDED, are the words of private records; this repository does not import the estate's corpus, so the grammar is stated here rather than cited.
 
 **Convention (Item kinds)** · `conv:genericbacklog:item-kinds`
 
@@ -144,7 +144,7 @@ An entry in the next commit can fall outside the release.
 
 Should a missing citation for a new or amended label trigger a lint finding or a landing check? Neither is adopted.
 
-Example amended labels to test: ``rule:dispatch:producing-workers-run-in-boxes``, ``def:mail:folder``, ``inv:mail:data-not-authority``, ``rule:mail:worker-birth-name``, ``rule:mail:worker-uid-lifetime``, ``def:mail:loop-configuration``, ``proto:mail:resolve``, ``rule:mail:delivery-order``, ``proto:mail:deliver``, ``def:mail:records``, ``rule:mail:refusal``, ``req:mail:records-recovery-retention``, ``sec:signing:letters-and-worker-verification``, ``proto:dispatch:read-back-gate``, ``sig:dispatch:dispatch-declaration``, ``proto:dispatch:slice-dispatch``, ``def:lanes:run-directory``, ``term:lanes:fresh-launch``, ``req:lanes:read-back-evidence``, ``req:mail:round-transport`` and ``proto:mail:watch``. The reading also names ``rule:mail:worker-uid-lifetime`` in a later change. The list is evidence for the open convention question, not a new citation rule.
+Example amended labels to test: ``rule:dispatch:producing-workers-run-in-boxes``, ``def:mail:folder``, ``inv:mail:data-not-authority``, ``rule:mail:worker-birth-name``, ``rule:mail:worker-uid-lifetime``, ``def:mail:loop-configuration``, ``proto:mail:resolve``, ``rule:mail:delivery-order``, ``proto:mail:deliver``, ``def:mail:records``, ``rule:mail:refusal``, ``req:mail:records-recovery-retention``, ``sec:signing:letters-and-worker-verification``, ``proto:dispatch:read-back-gate``, ``sig:dispatch:dispatch-declaration``, ``proto:dispatch:slice-dispatch``, ``def:lanes:run-directory``, ``term:lanes:fresh-launch``, ``req:lanes:read-back-evidence``, ``req:mail:round-transport`` and ``proto:mail:watch``. Also test a later edit to ``rule:mail:worker-uid-lifetime``. The list is evidence for the open convention question, not a new citation rule.
 
 **Open Question (What bounds the growth of evidence in the orchestrator's rules)** · `open:docs:what-bounds-the-growth-of-evidence-in-the-orchestrators-rules`
 
@@ -178,7 +178,7 @@ At the procedure's step on revocation certificates (`alg:signing:establish-a-loo
 
 **Problem (The dispatch rule's definition of an invariant follows the charter's)** · `prob:docs:the-dispatch-rules-definition-of-an-invariant-follows-the-charters`
 
-**OPEN.** (2026-11-21, from a worker charter's sharpened rule; nothing begun) The paragraph of the rule that a brief cites the rules it states (`rule:dispatch:briefs-cite-the-rules-they-state`) keeps the older definition of an invariant, what the system is or does and must go on being, which can be read without its second half. Should a brief distinguish obligations that outlive the step from directions for that step?
+**OPEN.** (2026-11-21, from a worker charter's sharpened rule; nothing begun) The paragraph of the rule that a brief cites the rules it states (`rule:dispatch:briefs-cite-the-rules-they-state`) keeps the older definition of an invariant, what the system is or does and must go on being, which can be read without its second half. Proposed: follow the charter. An invariant is a property the system must preserve beyond the step. Background explains the work. Judge each sentence by what it requires in context. Report doubt and proceed only where the work neither builds, enforces nor relies on that property.
 
 **Open Question (The purposes of standing rules are visible to the session)** · `open:docs:standing-rules-name-their-purpose`
 

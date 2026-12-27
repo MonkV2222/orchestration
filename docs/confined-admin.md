@@ -78,6 +78,13 @@ cat "$CODEX_HOME/keys/SERVER_ed25519.pub"
 #   IdentitiesOnly yes
 ```
 
+For direct SSH from a workspace-write sandbox, enable networking in the private harness home’s `config.toml`. This setting permits other network traffic too.
+
+```toml
+[sandbox_workspace_write]
+network_access = true
+```
+
 The boundary the layout enforces: a superloop's server private key must stay in its own `CODEX_HOME` — copying it into another loop's home or into the shared `~/.codex` would hand one loop's identity to every loop's workers, which defeats the isolation and is never done.
 
 ## Secure Boot + akmods + ostree: the kernel-module gauntlet · `sec:confinedadmin:secure-boot-akmods-ostree-the-kernel-module-gauntlet`
