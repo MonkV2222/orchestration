@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- [SECURITY.md](SECURITY.md) explains when to report privately and what to leave out.
+
 - Public repositories now answer six visitor questions at the start of their contributing guides (`req:dispatch:contributing-guide`). Update your guide even where the answer is “not decided yet”. Refresh the label export after the backlog departure. The common rule allows credit with consent. Render every harness environment file again.
 
 ## [0.11.1] - 2026-12-27

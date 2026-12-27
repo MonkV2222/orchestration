@@ -49,6 +49,7 @@ The documentation entry in the orchestrator rulebook is (`preview:orch:which-par
 |Read in order|Label|
 |-------------|-----|
 |[Contributing to orchestration](CONTRIBUTING.md)|(`guide:contributing:orchestration`)|
+|[Reporting a security fault](SECURITY.md)|(`guide:security:reporting-a-security-fault`)|
 |[ORCHESTRATION.md](ORCHESTRATION.md)|(`spec:orch:repository-orchestration-policy`)|
 |[Estate operations](operations.md)|(`spec:oper:estate-operations`)|
 |[Environment (applies to every project on this machine)](environment/common.md)|(`spec:environment:global-project-environment`)|

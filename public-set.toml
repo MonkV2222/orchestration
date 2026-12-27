@@ -102,6 +102,9 @@ pattern = "README.md"
 pattern = "CONTRIBUTING.md"
 
 [[include.rows]]
+pattern = "SECURITY.md"
+
+[[include.rows]]
 pattern = "adr/011-environment-kinds.md"
 
 [[include.rows]]
