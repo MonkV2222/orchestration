@@ -44,6 +44,23 @@ Look up the last proved row and observed state, including partial writes. Identi
 
 Pause when recovery options change or someone else must act (`rule:server:next-recovery-route`). Have an independent reader check each change and supply expected values. The operator compares and signs the live readings. Those who bear a loss accept it. Save evidence off-node. Stop on disagreement. Replace stale approvals after a reset or changed input.
 
+**Where an ordinary restart leads.** Use this separate map alongside the action rows for a split mirror. An interruption within a stage can land elsewhere than its end. Before every restart name each staged deployment and say whether to apply it then. At each landing verify root, boot ID, holds and fresh recovery access.
+
+|Stage and checks below|Ordinary restart at completion|If interrupted|
+|----------------------|------------------------------|--------------|
+|1. Close entry. Check losses, space and synchronization. Restart with rescue reachable and verify holds survived.|Old mirror|Restore missing holds before splitting.|
+|2. Install. Until switch, direct every installed loader to old. After separation the survivor alone is current.|Old survivor|Stop on uncertain selection. To abandon, rebuild the isolated member from the survivor.|
+|3. Load under watchdog. After disarming, restart with rescue reachable to prove fallback before copying. Load new again under identical checks.|Old survivor|Let the tested reset act on missed proof.|
+|4. Prove the copy and sign.|Old, voiding acceptance|Protect again and repeat all comparisons after source change.|
+|5. Change boot under signature.|New|Either root during rename, possibly neither after a torn write. Use rescue.|
+|6. Prove firmware start. The planned return loads old temporarily. Restart forward and renew acceptance.|New|Missing required return evidence blocks erasure.|
+|7. Release old and join. Check both boot paths.|New|After the irreversible mark repair forward from the surviving member.|
+|8. Reopen after final restart and admission checks.|New|Check holds and undo before retrying.|
+
+Keep the source closed through acceptance on a second machine or spare. A second machine boots independently. A spare shares the switch risk. Both skip splitting, deliberate return and joining. Copy before switching to avoid risking the only source during a loader write.
+
+**Rescue kit.** Give the contact independent instructions. Save verified copies off-node with offsets and digests for loader ranges, firmware files, entries and order, partition tables and array names and metadata. Diagnose read-only with automatic assembly disabled because assembly can write. For a torn loader write on unchanged geometry copy back only rehearsed ranges without assembly. Verify digests. Restore firmware state and array names by separately tested procedures. Stop on unknown state or missing capability. Prove the recovered root, boot ID and fresh access. Never restore the old layout after the irreversible mark.
+
 ## Test before setting a date · `sec:nodemove:rehearse`
 
 Walk the route on scaled guests with representative accounts in the intended execution contexts. Check substitutes against real tool output, including device identifiers and the text the journal adds before each message. Test both acceptance and refusal.
@@ -51,6 +68,8 @@ Walk the route on scaled guests with representative accounts in the intended exe
 Exercise the [admission failure cases](proposals/persistent-node-storage.md) (`sec:persistentstorage:failure-rehearsal`) only on disposable guest storage. Interrupt each stage. Follow the recovery table through restored service. Recover an interrupted loader write with the rescue image and saved boot data. Disconnect during synchronization and find the running job again.
 
 Try the installation definition on full-size sparse drives with the intended geometry. Record any trial-only secret substitution. Verify agreement outside that field. Seal the reviewed deployment by recording its digest alongside the signed image, inventory and route identities. Verify digests and executable modes after each transfer. Withdraw superseded files and seals. Review changes and repeat affected trials.
+
+On disposable replicas of the new arrays rehearse assembly and access with both the sealed system and rescue kernels and tools. Record unsupported operations. Stop if a required route fails. Before scheduling, prove one account can be held independently across restarts.
 
 Date the evidence. Separate guest results, board observations, code reading and open questions.
 
@@ -70,13 +89,13 @@ Explain each limit. Is it a share of the pool or a ceiling against a runaway wri
 
 For a split, plan one deliberate return to the old system on the real machine. Taking the way back proves it works. Starting the old system writes to the source, so allow time to repeat every comparison. Omit the live return only by prior decision after proving it on the guest. Rehearse the final route with erasure checks that enforce that choice.
 
-Estimate the staffed window from measured transfer rates, comparisons, synchronization and recovery time. Set the latest safe start for erasure. Avoid scheduled and overdue maintenance. Send holders the date, losses, single-copy periods, stop time and reopening range in time to act. Measure again the day before and at the window, before anyone stops work.
+Estimate the staffed window from measured transfer rates, comparisons, synchronization and recovery time. Set the latest safe start for erasure. Avoid scheduled and overdue maintenance. Ask holders to attend reopening. Send holders the date, losses, single-copy periods, stop time and reopening range in time to act. Measure again the day before and at the window, before anyone stops work.
 
 Call off the window if any tree exceeds its limit. Near a limit, proceed only if the space left exceeds the growth since the previous day. Never raise a limit by hand at the window because it belongs to the sealed definition.
 
 ## Close entry and prove the copy · `sec:nodemove:copy`
 
-Record how to restore services and access. Block updates and ordinary entry on the old system. Make these holds survive restart so writers cannot return after a reset. Keep recovery access open. Hold the mirror’s periodic check by its recorded unit name because it can occupy both drives for hours. Save the list of staged deployments. A staged release can start at the next boot even with updates blocked. Remove pending deployments. Verify none remains. Stop sessions, managers, containers and service writers. Check private mount namespaces for mounts left after unmounting.
+Record how to restore services and access. Block updates and ordinary entry on the old system. Make these holds survive restart so writers cannot return after a reset. Keep recovery access open. Hold the mirror’s periodic check by its recorded unit name because it can occupy both drives for hours. Save the list of staged deployments. Finalization can be locked on some versions. A staged release can start at the next boot even with updates blocked. Remove pending deployments. Verify none remains. Stop sessions, managers, containers and service writers. Check private mount namespaces for mounts left after unmounting.
 
 Before destructive work, verify stable device paths, serials, geometry, array membership and live mounts. Kernel drive names can change across starts. On a running mirror check member agreement, health and synchronization. Investigate unexpected changes in event counts. A clean transition can lower a counter, so yesterday’s value is no floor.
 
@@ -110,22 +129,26 @@ Sign before switching boot selection, including any array rename. A loader that 
 
 Before writing the loader, verify that no reset or restart timer is armed. A reset during an in-place write can leave neither system bootable. Use the rehearsed rescue procedure if that happens.
 
-Read back the installed code and boot entry. Verify the first-boot marker is gone so setup cannot run again over copied data. Verify no replacement kernel remains loaded so the restart goes through firmware. Sign for the attended restart. Verify a fresh login on the expected root.
+If replacing a boot filesystem before erasure, rehearse from the alternate system with the target offline and a verified independent backup. Finish before signing for erasure. Isolate duplicate signatures and images before retaining array UUID, name, home host and metadata version and filesystem UUID and label. Stop on ambiguity. Compare restored contents and metadata. Renew affected approvals and acceptance.
+
+Test the loader’s reader against the actual filesystem features and identity. Read back the installed code and boot entry. Verify the first-boot marker is gone so setup cannot run again over copied data. Verify no replacement kernel remains loaded so the restart goes through firmware. Sign for the attended restart. Verify a fresh login on the expected root.
 
 With a spare drive, keep the old drive intact and go to reopening.
 
-**For a split**, make the planned return while the old data is intact. Record the old root and boot ID. Come forward again and verify the new root and boot ID. After any return, protect the source anew. Repeat every comparison and sign fresh acceptance. If the route requires a live return, refuse erasure without its record and renewed acceptance.
+**For a split**, make the planned return while the old data is intact. Record the old root and boot ID. Restart normally into the new system and verify the new root and boot ID. After any return, protect the source anew. Repeat every comparison and sign fresh acceptance naming the return record. If the route requires a live return, refuse erasure without its record and renewed acceptance.
 
-**Before erasure**, verify that no reset or restart timer is armed. Match protected source counters exactly to the current signed acceptance. Verify losses, target identity, absent source mounts and remaining staffed time. Stop on any mismatch. Sign for loss of the old system. Persist the point of no return before the first destructive write. After that mark, repair forward only.
+**Before erasure**, verify that no reset or restart timer is armed. Match protected source counters exactly to the current signed acceptance. Verify losses, target identity, absent source mounts and remaining staffed time. Stop on any mismatch. Confirm both kernels and tools match the rescue trial. Prove the surviving drive alone leads to the new system (`rule:server:next-recovery-route`). Read back its boot code and entries, redirect any that still select old and verify again. Confirm rescue coverage through final restart. Sign for loss of the old system. Persist the point of no return before the first destructive write. After that mark, repair forward only.
 
 Preserve the boot code during repartitioning. Read the partition verifier’s diagnostics before joining the drive because a successful exit can accompany a damaged table. Wait for every mirror to finish synchronization. Verify any staged copies at their final destinations.
+
+Read back code and entries on both drives. Check that each leads to the new system.
 
 Never start each member alone in turn as an acceptance test. Each start can create a different history. Treat a single-drive start as recovery. Identify the authoritative running copy before bringing the returning member into sync from it.
 
 ## Reopen and account for the result · `sec:nodemove:reopen`
 
-Remove test arguments and timer settings. Make an attended restart so the final boot arguments take effect. Prove a fresh recovery login on that configuration. Check the running root and every array member again. Compare installed allocation records with the registry and mounts. Verify coverage and admission (`inv:server:storage-admission-coverage`), (`inv:server:recorded-storage-admission`). Check labels, quotas and services. Confirm a held account is refused while recovery administration still enters.
+Remove test arguments and timer settings. Make an attended restart so the final boot arguments take effect. Prove a fresh recovery login on that configuration. Check the running root and every array member again. Compare installed allocation records with the registry and mounts. Verify coverage and admission (`inv:server:storage-admission-coverage`), (`inv:server:recorded-storage-admission`). Repeat the setup guide’s accounting probes. Check labels, quotas and services. Confirm a held account is refused while recovery administration still enters.
 
-Sign before opening because a return could lose new writes. Keep a recovery session open. Arm a timed undo. Open entry. Test fresh outside logins. Cancel the undo only after success. After a reset check whether entry stayed open without its undo. Restore persistent holds before retrying an incomplete opening.
+Sign before opening because a return could lose new writes. Keep a recovery session open. Hold each unanswered account separately. Waiting costs the holder time, but an unproved account can accept writes a return would lose. Arm a timed undo that restores holds. Open the other accounts. Through each outside route admitting accounts, prove fresh outside logins by recovery administration and an ordinary account. Check managers and system units separately. Cancel only after success and verification of outstanding holds. On failure restore holds and check for surviving writers. After reset read back holds and timer before retrying. When a holder answers the attendance request, lift that account’s hold under its own timed undo. Cancel after the holder’s fresh outside login.
 
-Restore the mirror’s periodic check to its recorded state. Report the actual opening and outstanding holds. Ask holders to verify carried files and start their own stateful services. If the old source survived, retire it only after acceptance and authorized removal. Record actual timings, failed checks, repairs, losses and untested cases in the private runbook. Update the registry from verified results.
+Release updates after the final planned restart. Restore the mirror’s periodic check to its recorded state. Report the actual opening and outstanding holds. Ask holders to verify carried files and start their own stateful services. If the old source survived, retire it only after acceptance and authorized removal (`rule:server:persistent-node-storage-classes`). Record actual timings, failed checks, repairs, losses and untested cases in the private runbook. Update the registry from verified results.
