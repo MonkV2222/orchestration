@@ -40,6 +40,16 @@ A Markdown paragraph is one line, and so is each list item and table row; the vi
 
 A committed document writes a path under the host account's home from `~`, never from the filesystem root: the root spelling ties the document to one machine and publishes an account name, while `~` follows the home when it moves. In prose `~` is always the host account's home, whatever home the reader's own shell has. What is run or parsed is written so that it resolves to the home it means: a command writes `~`, or `$HOME` inside quotes, for the home of the account that runs it, and a file that a program reads writes `~` only where that program expands it, the installation supplying the path otherwise. Where neither form resolves, as for a permission rule matched as written, and in prose for a home outside the host account's, the path is absolute, with a placeholder for an account name that the document's own subject does not already make public. A path outside every home is simply absolute.
 
+**Rule (Standard locations)** · `rule:environment:standard-locations`
+
+Files that one account keeps in its home lie under its base directory for their class in the XDG Base Directory Specification, version 0.8: settings in `~/.config`, data in `~/.local/share`, logs and other state in `~/.local/state`, what may be deleted at any time in `~/.cache`, login-lived files such as sockets in `XDG_RUNTIME_DIR`, executables in `~/.local/bin`. A repository can hold the only copy of a ref, so it is not cache; host worker trees are the stated exception (`rule:dispatch:host-removal-authority`). Every account has its own bases, so a path several accounts must find is written out or registered, never read from the reader's environment.
+
+Lasting records whose parts belong to several accounts have no single account's base to go to. They lie together under `~/.var`, the home's counterpart of `/var`. A loop home, `~/.var/loops/LOOP`, keeps its loop's lasting records, whoever owns each part. The home the loop enters has its own bases. Outside such a record, a collection one account owns whole stays out of `~/.var`, however many accounts read it.
+
+On a persistent node, data that cannot be rebuilt or fetched again goes in the durable directory the registry declares, whatever its name (`req:server:durable-data-in-declared-directory`).
+
+A more specific rule or a registered place, such as a runs root, comes first. So does a place that a person chooses for their own work, a harness keeps for itself or a program fixes for a file it reads. On another operating system each class takes that system's own standard place; where it has none, ask the person.
+
 **Convention (Default human presentation format)** · `conv:environment:default-human-presentation-format`
 
 A document made for a human to read (a report, a comparison, a plan, a rendered view of data) is delivered as one standalone HTML file saved to the host's downloads folder, `~/Downloads`, and never as an externally hosted artifact or page: the file opens in any browser, carries its styles, scripts and data inline so it needs no server, lands where the human already looks, and stays under the loop's own custody, whereas an external artifact service lives by rules the estate does not operate. A Markdown document that belongs in a repository is the other form, and an answer in the conversation needs neither.

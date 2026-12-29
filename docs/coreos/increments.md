@@ -81,7 +81,7 @@ systemctl add-wants multi-user.target network-online.target
 # data layout, closed to staff accounts
 install -d -m 0751 /var/lib/example               # application-data parent; no loop hubs or lanes here
 install -d -m 0750 /var/lib/example/prod /var/lib/example/releases
-# Per-loop working copies and hubs stay in the account home.
+# Per-loop working copies and hubs stay in the account home, their registered place (`rule:environment:standard-locations`).
 install -d -m 0750 -o example-agent-1 -g example-agent-1 /var/home/example-agent-1/git /var/home/example-agent-1/loops
 loginctl enable-linger example-ops
 ```

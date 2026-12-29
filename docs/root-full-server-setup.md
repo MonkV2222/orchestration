@@ -331,7 +331,7 @@ install -d -m 700 "$HOME/.cache/tmp" "$HOME/.cache/cargo-target/DEVELOPMENT" "$H
 findmnt -T "$HOME/.cache/tmp"
 ```
 
-Use stable and MSRV sweeps only at the declared release checks. Keep the routine designation fixed. Create a bare transport hub and disposable checkouts under the owning home.
+Use stable and MSRV sweeps only at the declared release checks. Keep the routine designation fixed. Create a bare transport hub and disposable checkouts under the owning home. These are the account's registered places, which come before the general bases (`rule:environment:standard-locations`).
 
 ```bash
 git init --bare "$HOME/git/PROJECT.git"
