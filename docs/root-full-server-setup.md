@@ -6,7 +6,7 @@ Start here for a fresh machine. For existing work use [Moving an occupied node](
 
 ## What a root-full server is · `sec:rootserver:what-a-root-full-server-is`
 
-Accept a persistent root-full server only if the owner controls installation, firmware, boot, local console, root rescue and storage. A rented ephemeral pod lacks this custody. Keep provider and owner secrets off pods. Even with root custody, the server remains an execution domain. Rebuild from reviewed workstation inputs. Quarantine and review everything returned, including commands and logs ([server execution and trust](spec/server.md)).
+Accept a persistent root-full server only if the owner controls installation, firmware, boot, local console, root rescue and storage. A rented ephemeral pod lacks this custody. Keep provider and owner secrets off pods. Even with root custody, the server remains an execution domain. Rebuild from reviewed workstation inputs. Quarantine and review everything returned before any use on the trusted host, including commands and logs. A backup may rest there unopened and go back unopened to its account under (`rule:server:host-is-restore-source`) ([server execution and trust](spec/server.md)).
 
 ## Recovery · `sec:rootserver:recovery`
 
@@ -16,7 +16,9 @@ Prove provider rescue independently before relying on a reboot (`proto:coreos:re
 
 Record which disks, drivers and tools rescue needs to find the root and assemble each array. On disposable storage, test recovery access with either mirror member missing and with working storage absent (`sec:persistentstorage:failure-rehearsal`). On the machine itself, never start each member alone in turn. Each start can create a different history. Linux md RAID1 can start degraded automatically. A two-device btrfs RAID1 normally needs an explicit degraded mount. Check the chosen kernels and boot policy before relying on either behaviour. On an occupied machine follow [Moving an occupied node](moving-an-occupied-node.md) before changing boot selection.
 
-For replacement, repeat this guide on an empty machine. Rebuild hubs from reviewed host objects. Treat carried durable contents and node-only references as server data (`rule:server:host-is-restore-source`). Other material to retain returns through quarantine and review. Report bootstrap and durable recovery separately.
+For every rebuild of an occupied system and before repeated setup compare the affected installed and running state with the planned result (`req:server:compare-before-replacing-a-running-system`). Resolve differences before overwriting them. After a failure use surviving evidence and record what you cannot check, even when all homes are intact. Verify access, service responsibilities and recovery before relying on them. Keep affected accounts closed if required data or evidence is missing.
+
+For a change of storage, or a reinstallation that keeps the homes, on the same node or a machine taking over every account that continues, use the eligibility check in [Moving an occupied node](moving-an-occupied-node.md) (`sec:nodemove:inventory`). If you have already made that check, use its recorded result. Carry eligible homes as that guide directs. Apply the exclusion below only to ineligible homes. For a replacement that receives no working homes, repeat this guide on an empty machine. Record the recovery destination, account assignments, owning authorities and root custody in the trusted host’s registry. Check transfer and write authority under (`rule:server:host-is-restore-source`). Exclude working files wherever the restore rule bars them, including on another machine under different or unknown root custody or after suspected unauthorized control, even if the drives are readable. Keep each excluded home unopened under its existing protection, keep its account closed and do not give up the source until the owning loop or recorded owning authority decides (`req:server:compare-before-replacing-a-running-system`). The change of custody alone requires no agreement for direct durable recovery. Recover eligible declared durable data from surviving storage or the independently held copy. Verify the selected restore in isolation (`verif:coreos:durable-restore`). Rebuild hub inputs from reviewed host objects and keep node-only references as server data. Leave other unique material out of recovery unless authorized quarantine and review succeed. Carry out bootstrap by account from trusted host inputs (`proto:server:ephemeral-bootstrap`) and verify its results after copying. Report bootstrap results and holds by account, durable recovery or loss and service readiness separately.
 
 ## Storage layout and retention · `sec:rootserver:storage-layout`
 
@@ -46,7 +48,7 @@ The accounting check reads the registry entry and the mount without walking the 
 
 Reserve the durable directory for all and only irreplaceable account data (`req:server:durable-data-in-declared-directory`). Check keys, configuration and small state at the top of the home. Move unique state into the declared directory and point the programs that read it there, even if the whole home is mirrored. Classify mixed container stores before separating layers from volumes. Preserve ownership and filesystem relationships.
 
-Size the boot filesystems for the selected retained deployments and update staging as well as the first installation. Size durable and working pools from measured contents, growth, metadata and migration overhead; quota limits are not reservations of free capacity. Because a quota can charge the full size of a shared extent to each file that references it, size the account’s limit from charged bytes, plan pool space from bytes physically written and keep the warm source and its shared copies on one filesystem. Declare each compute account's durable path, its backup selection and who can request deletion. Operations carries durable contents across replacement or relayout and does not reset them as an incidental account repair. Keep any off-node copy and its recovery credentials independently reachable. A synchronized mirror handles a member failure; it is not a backup against deletion, administrative compromise or loss of the entire node.
+Size the boot filesystems for the selected retained deployments and update staging as well as the first installation. Size durable and working pools from measured contents, growth, metadata and migration overhead; quota limits are not reservations of free capacity. Because a quota can charge the full size of a shared extent to each file that references it, size the account’s limit from charged bytes, plan pool space from bytes physically written and keep the warm source and its shared copies on one filesystem. Declare each compute account's durable path, its backup selection and who can request deletion. Operations carries durable contents across reinstallation, relayout or a whole-node move and does not reset them as an incidental account repair. For each replacement plan what can be recovered under (`rule:server:host-is-restore-source`) if the old storage survives and what can be recovered if it does not. Keep any off-node copy and its recovery credentials independently reachable. A synchronized mirror handles a member failure; it is not a backup against deletion, administrative compromise or loss of the entire node.
 
 Bring the declared durable mount into place before enabling account entry or autostart. Check the actual filesystem and source root, not merely that the pathname exists: an unmounted directory can silently accept writes on working storage. Retain recovery administration when a working device is absent. Every account with a declared durable directory is covered by (`inv:server:storage-admission-coverage`); (`inv:server:recorded-storage-admission`) states its mounted-identity and entry-path obligations. A complete enforcement mechanism across SSH, user managers and system units is not supplied or shown installed by this guide; do not claim that a session-only check covers every writer.
 
@@ -114,6 +116,11 @@ sudo semanage login -a -s staff_u ACCOUNT
 sudo install -d -m 700 -o ACCOUNT -g ACCOUNT /var/home/ACCOUNT/.ssh
 sudo install -d -m 755 -o ACCOUNT -g ACCOUNT /var/home/ACCOUNT/correspondence
 sudo install -d -m 750 -o LOOP -g LOOP /var/home/LOOP/git /var/home/LOOP/loops
+```
+
+Do not run the recursive relabel below on a kept or carried home because it can reset custom labels. Use it only on a newly provisioned home before placing any saved files.
+
+```bash
 sudo restorecon -RF /var/home/ACCOUNT
 ```
 
@@ -125,7 +132,7 @@ Auxiliary identities have explicit purposes. A second account for untrusted test
 
 A graphical showcase is a separately selected role, not a prerequisite for this headless baseline. If that role is selected, install the key-only SSH guard, PAM block against `su` and `sudo -u`, console auto-login, and network-management polkit denial before deleting its password for physical-console entry. Aggregate loop public keys into its `authorized_keys`; never create a showcase-wide private key. [The security posture](security-posture.md) explains why a connection-add action, rather than enabling an already enabled connection, is the valid NetworkManager authorization probe.
 
-**Probe.** Open a fresh PAM session for every account and run `id -Z`; every login reports `staff_t`, including the administering account; no login reports `unconfined_t`. `getent group wheel` lists only the approved administrative classes, `passwd -S ACCOUNT` shows loop and staff passwords locked, and one loop account cannot list another loop's home. For the showcase, remote password authentication and switched-user entry fail, physical-console entry works as designed, and a NetworkManager connection-add attempt is denied.
+**Probe.** Open a fresh PAM session for each admitted account and run `id -Z` there. Verify refusal for each held account. Check the successful logins; every login reports `staff_t`, including the administering account; no login reports `unconfined_t`. `getent group wheel` lists only the approved administrative classes, `passwd -S ACCOUNT` shows loop and staff passwords locked, and one loop account cannot list another loop's home. For the showcase, remote password authentication and switched-user entry fail, physical-console entry works as designed, and a NetworkManager connection-add attempt is denied.
 
 **Probe.** From a local console, prove that the owner can enter the explicit administrative domain and that a non-owner login cannot:
 
@@ -134,7 +141,7 @@ id -Z
 sudo -n id -Z
 ```
 
-The registry-selected administering session is confined and the second command reports `sysadm_t`; a loop or human staff account must fail general administrative sudo; a separately declared narrow helper is tested only for its intended action. On the workstation, verify that the complete bootstrap inputs and reviewed source exist independently of the new server. Treat a missing host-held input as a failed root-full acceptance, not as permission to recover it from server state.
+The registry-selected administering session is confined and the second command reports `sysadm_t`; a loop or human staff account must fail general administrative sudo; a separately declared narrow helper is tested only for its intended action. On the workstation, verify that all shared bootstrap inputs and the inputs and reviewed source for each account to admit exist independently of the new server. Treat an unresolved shared input as a failed root-full acceptance, not as permission to recover it from server state. A missing reviewed hub object or login key selection fails only that account's acceptance (`proto:server:ephemeral-bootstrap`).
 
 ## Process visibility and effective confinement · `sec:rootserver:process-visibility`
 
@@ -382,7 +389,7 @@ A resident steward remains [a proposal](proposals/resident-steward.md). No stewa
 
 ## Verification checklist · `sec:rootserver:verification-checklist`
 
-After installation and each replay, run the section probes in order. Stop on the first mismatch.
+After installation and each replay, run the section probes in order. Stop on the first mismatch in a shared check. A mismatch confined to one account holds that account, and for a held account refusal is the expected result (`proto:server:ephemeral-bootstrap`).
 
 Before general access and after each replay, run the persistent storage probe in (`sec:rootserver:account-temporary-storage`). At first setup, at each repeated setup and when the registry's storage selections change, compare the initial mount namespace with the registry (`rule:server:filesystem-quota-accounting`). A restart alone requires no accounting check. This repository ships no program for this check. Verify current usage by the recorded method or the ground and bound of each exception. At first and repeated setup routine work waits until the check passes. When the registry's storage selections change later, only the storage whose selection changed waits, until its own comparison passes. For kinds mounted in other namespaces verify the setting or kernel restriction that bounds each instance or all instances serving one account, even when none is mounted. Review entries for storage never mounted in service. Where safe, test attribution by disposable writes and test selected limits separately. Reconcile all covered identities and routes under (`inv:server:recorded-storage-admission`). Stop the affected admission on disagreement or a missing applicable result.
 
@@ -396,7 +403,7 @@ Before general access and after each replay, run the persistent storage probe in
 
 5. **Loop isolation.** As `LOOP_A`, attempts to list or read `/var/home/LOOP_B`, its `.ssh`, cache, target, hub, and checkouts fail. Ownership and SELinux agree; a discretionary-permission failure alone is not used to excuse a wrong label. Test fresh SSH and lingering-manager temporary views, any selected quota limits and inventory coverage (`sec:rootserver:account-temporary-storage`). Record process visibility separately through both kernel and manager interfaces; home privacy does not establish process privacy (`sec:rootserver:process-visibility`).
 
-6. Verify tool resolution and hub checkout as each loop. Deny peer writes to the hub. Check workstation access by alias.
+6. Verify tool resolution and hub checkout as each admitted loop. Deny peer writes to the hub. Check workstation access by alias for admitted accounts. Verify refusal for held accounts.
 
 7. **Selected services.** Compare installed and enabled units with the declared inventory, then test their actual work and failure notification. A timer being active does not prove its service succeeds. Optional scanners, cleanup, observers, door self-checks and beacons are named as absent until implemented, selected and verified; no missing kit is reported green.
 
@@ -412,7 +419,7 @@ Before general access and after each replay, run the persistent storage probe in
 
 Record each expected result, exit status and wall duration in the private acceptance record. An omitted role-specific service is named with its disposition; a skipped applicable probe is a blocking finding, never an implicit pass. These are deployment instructions, not a fresh live acceptance; the register below states what each kind of evidence establishes and what remains to be proved separately.
 
-Repeat bootstrap in dry-run mode. Expect no duplicate account, key, hub, route, timer or wider permission. From clean staging recreate a loop account, alias access, storage, exact hub input and wrapper report from host inputs alone. Prove a separate application-consistent durable restore. Exercise rescue and check rollback selection before unpinning.
+Repeat bootstrap in dry-run mode. Expect no duplicate account, key, hub, route, timer or wider permission. From clean staging recreate an admitted loop account, alias access, storage, exact hub input and wrapper report from host inputs alone. Prove a separate application-consistent durable restore. Exercise rescue and check rollback selection before unpinning.
 
 **Register (Acceptance evidence and its limits)** · `reg:rootserver:recorded-fcos-probe-basis`
 

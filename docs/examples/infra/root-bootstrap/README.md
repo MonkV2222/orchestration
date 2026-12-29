@@ -8,7 +8,7 @@ This directory supplies documentation only. It contains no executable account pr
 
 The implementing administrator supplies a reviewed, idempotent bootstrap from host-held inputs: account and auxiliary-role declarations, public keys, subordinate-id allocations, confined login mappings, sudo transition, persistent labels, storage mounts, accounting settings, bounded exceptions and any quota limits, temporary namespaces, resource drop-ins, tools and selected services. Keep credentials and transport coordinates outside the public tree. Retain the source identity and installation evidence with the private registry.
 
-Prepare account temporary storage and unit labels before enabling lingering or accepting sessions. Inspect existing identities and key fingerprints, refuse collisions and unintended loss of admitted keys, and leave already-correct state unchanged. A missing input is a refusal, not permission to copy a live server's configuration into the public example.
+Prepare account temporary storage and unit labels before enabling lingering or accepting sessions. Inspect existing identities and key fingerprints, refuse collisions and unintended loss of admitted keys, and leave already-correct state unchanged. A missing input refuses what depends on it, and is no permission to copy a live server's configuration into the public example.
 
 ## Replay acceptance · `sec:examplebootstrap:replay-acceptance`
 

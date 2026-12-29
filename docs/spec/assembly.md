@@ -331,6 +331,7 @@ rule | rule:server:management-account-boundary | Rule (Management-account bounda
 inv | inv:server:per-loop-isolation | Invariant (Per-loop isolation) | Give every superloop its own account, home, work directory, cache, and credentials.
 proto | proto:server:ephemeral-bootstrap | Protocol (Ephemeral bootstrap) | Restore accounts, keys, loop roots, shared tools, and hub state from trusted host inputs.
 req | req:server:idempotent-bootstrap | Requirement (Idempotent bootstrap) | Permit safe reapplication after restart or partial setup without duplicating state.
+req | req:server:compare-before-replacing-a-running-system | Requirement (Compare before replacing a running system) | Resolve differences before overwriting an occupied system and protect accounts whose owners have not answered.
 rule | rule:server:host-is-restore-source | Rule (Host is restore source) | Keep host-held bootstrap authority separate from recovery of durable server data.
 rule | rule:server:filesystem-quota-accounting | Rule (Filesystem quota accounting) | Measure each filesystem's use or record a bounded exception and check coverage at first setup, at each repeated setup and when the registry's storage selections change after adoption.
 rule | rule:server:persistent-node-storage-classes | Rule (Persistent node storage classes) | Mirror the recovery core and durable data, with account storage classified by path.

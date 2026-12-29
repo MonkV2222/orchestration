@@ -473,6 +473,8 @@ A restart alone does not trigger the accounting audit (`rule:server:filesystem-q
 
 Before applying the example, expand unit templates for every account and check the next boot’s ordering for cycles. A running system can already have reached the affected targets. Show which directories and limits must exist before helpers run, how to apply changes without disrupting other accounts and what still needs a restart to prove.
 
+Include a planned rebuild under (`req:server:compare-before-replacing-a-running-system`). Trace a live-only access change, a saved change that never took effect and a service whose observer changed through review, an explicit decision, fresh checks and the hold when proof is missing.
+
 **Open Question (Which implementation keeps the process-privacy boundary)** · `open:servers:compute-account-process-visibility`
 
 **OPEN.** The boundary settled by (`inv:server:compute-account-process-privacy`) covers compute accounts as defined by their role and use (`def:server:compute-account`), making the loop-account case of (`inv:server:per-loop-isolation`) explicit and also covering non-loop admitted work. A complete implementation shown to keep it remains open; (`sec:serveraccounts:process-privacy`) and (`sec:rootserver:process-visibility`) describe the conformance checks, trusted platform inspection and observed exposure.
