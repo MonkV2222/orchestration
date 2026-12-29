@@ -30,6 +30,8 @@ The label export has exactly one configured program row in ``dependency-ledger.j
 
 The Meson lint suite tests the built export's record, repeated-record stability and named refusals for absent, duplicate and inconsistent identities. Invalid identity tests assert the diagnostic text as well as failure and absence of a record. The instance estate's separate build must declare its own generated identities when it produces them.
 
+To package this repository, place each file by its purpose (`reg:oper:placement-purposes`), listed in [Estate operations](operations.md). The install map writes to `~/.local/share/orchestration` whatever the build prefix, so a package also needs its own destinations and reader paths.
+
 ## Versioning · `sec:publicorchestration:versioning`
 
 Minor releases introduce big new features; patch releases cover everything else, including corrections and documentation changes. There is no 1.0 release planned. Backwards compatibility is explicitly excluded: every release may change the rules, labels, maps or template formats. Compatibility code for an earlier shape is a defect. The [changelog](CHANGELOG.md) records each release.

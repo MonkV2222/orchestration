@@ -319,7 +319,7 @@ One repaired provider path is still one failure domain. Maintain a plurality of 
 
 Select the registered routine Rust toolchain, normally nightly (`conv:deployment:routine-toolchain`). Shared tools are management-owned and read-only to loops. Keep caches private (`rule:server:shared-toolchains-private-caches`). Run builds and rebuilding gates at minimum scheduling priority so recovery remains responsive.
 
-Declare shared C and Rust packages in the image. Install shared Rust under a root-owned prefix such as `/usr/local/rustup` with read-only wrappers in `/usr/local/bin`. Declare the update unit and timer. Record provenance, versions and result. Alert on failure. A floating nightly may change mid-run without notice or a hold. Identify updates before retrying component failures or attributing a regression to source.
+Declare shared C and Rust packages in the image. Install shared Rust under a root-owned directory such as `/usr/local/lib/rustup` with read-only wrappers in `/usr/local/bin`. Declare the update unit and timer. Record provenance, versions and result. Alert on failure. A floating nightly may change mid-run without notice or a hold. Identify updates before retrying component failures or attributing a regression to source.
 
 Keep Cargo home and pinned installations private. Never update shared tools as a loop. Select the environment before first use. Check resolved binaries, rustup home, compiler, formatter and components because a wrapper can override `RUSTUP_HOME`. For an account-local nightly installation use the following commands.
 

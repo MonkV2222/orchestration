@@ -2,7 +2,7 @@
 
 Reading order and parent: (`guide:publicorchestration:orchestration`).
 
-This document states the operations profile's work, the matters of estate operations that come to a person and each loop's own custody. Its policy belongs to the orchestration corpus (`rule:architecture:orchestration-policy-owner`); dispatch reaches it through (`rule:dispatch:owner-desk-boundary`). An instance places its paths and the profile holder's instructions in that loop's face (the directory where its top-level session starts), so the general contract carries no machine-specific locations.
+This document states the operations profile's work, the matters of estate operations that come to a person and each loop's own custody. It also lists the purposes by which files are placed (`reg:oper:placement-purposes`). Its policy belongs to the orchestration corpus (`rule:architecture:orchestration-policy-owner`); dispatch reaches it through (`rule:dispatch:owner-desk-boundary`). An instance places its paths and the profile holder's instructions in that loop's face (the directory where its top-level session starts), so the general contract carries no machine-specific locations.
 
 **Definition (Face)** · `def:oper:face`
 
@@ -23,6 +23,71 @@ A lane bare is the bare clone through which a loop and a worker exchange named b
 **Definition (Node work area)** · `def:oper:node-work-area`
 
 The node work area is the working storage assigned to a loop account for computation: its checkouts, temporary files, caches and build targets. A persistent node's declared durable directory is not part of it (`rule:server:persistent-node-storage-classes`). The registry identifies the backing storage.
+
+**Register (Placement purposes)** · `reg:oper:placement-purposes`
+
+Choose a place for each copy by its purpose and the properties below (`rule:environment:standard-locations`). Files in one directory can serve different purposes.
+
+An installer or refresh job supplies these files for one account or the machine. Ordinary use leaves the supplied copy unchanged. An update or repair replaces it from the release or from the inputs kept for it.
+
+|Purpose|What it is|Processor|Who finds it|
+|-------|----------|---------|------------|
+|Command|A program invoked by name|Native builds depend on the target|People and scripts through the command search path|
+|Helper|A program invoked privately|Native builds depend on the target|Its product|
+|Library|Code loaded by programs|Native builds depend on the target|Its product alone unless published for other products|
+|Resource|An input needed for work, such as a specification, template or index|Independent in this repository|Programs or sessions at a documented location|
+|Documentation|Reading for people that no program or session needs|Independent|People|
+|Licence|Terms supplied with the product|Independent|Recipients|
+|Source|An unchanged copy fetched from where it is maintained for study, building or reinstallation|Independent of the machine storing it|People and builds|
+
+The following files belong to whoever makes or receives them. An update keeps them, though it may convert a setting or state. It may clear caches and retire scratch and runtime files after their operation, session or service ends.
+
+|Purpose|What it is|Written by|Scope and movement|If lost|
+|-------|----------|----------|------------------|-------|
+|Setting|A file choosing behaviour or access|Person or administrator|One account or the machine. A machine's setting stays on its machine, and so does one that names a host, account or path. Any other may follow the person|Choose again or restore|
+|Credential|A secret granting access or proving identity|Custodian|One account or the machine. Stays on its machine unless the issuer allows movement. Private signing material stays on its machine (`rule:signing:private-keys-never-migrate`)|Recover access or replace|
+|Record|Original work or evidence|Person, session or service|A personal document follows its owner. An internal record belongs to the account or service that keeps it and does not roam automatically|Original work or proof may be lost|
+|Recovery copy|A second copy kept for restoration|Owner or backup service|At least one stays apart from the original's failure risks. A local copy may also be kept for quick rollback|Less protection|
+|State|Progress across starts or a diagnostic log|Program|One account or the machine. Stays on its machine. Some systems keep logs apart from progress|Less history or lost progress|
+|Cache|A reusable result safe to discard|Program|One account or the machine. Stays on its machine|Time to rebuild or fetch|
+|Scratch|Temporary material needed during an operation|Operation|One operation. Stays on its machine|Work may need repeating|
+|Runtime|A live socket, lock or similar control file|Session or service|One session or service. Stays on its machine|Recreate on restart|
+|Delivery|Output ready for collection|Producer|Recipient's chosen destination|Produce again if possible|
+
+Keep required evidence as a record even when it takes the form of a log. A repository that holds work or a ref found nowhere else is a record. When only a recovery copy survives, it becomes the record.
+
+A shipped template is a resource. Local choices are settings. Rendered instructions the installer can reproduce from both are resources. Preserve the choices separately.
+
+Some storage is assigned as a whole. Provisioning assigns an account home, a face (`def:oper:face`), a loop home (`def:oper:loop-home`), a worker tree (`def:oper:worker-tree`), a node work area (`def:oper:node-work-area`) or a declared durable directory (`req:server:durable-data-in-declared-directory`). The assignment says who uses the storage and when it goes. The package creates none of these. Each file within them still has a purpose.
+
+This repository's generic install supplies text resources for direct use without an application bundle. They include the specification and its installed parts, the kind registry, operating instructions, examples and label index. A package also supplies `LICENSE-CODE` and `LICENSE-DOCS` and may add optional documentation. The generic map installs no command, helper, library or source.
+
+**Table (Locations on systems that follow XDG)** · `tab:oper:unix-locations`
+
+These are the defaults for (`reg:oper:placement-purposes`) on systems that follow the XDG Base Directory Specification. macOS has places of its own. PRODUCT stands for the product name. The account column shows the host account's defaults. Use each account's own bases. The machine column is for a product installed under `/usr/local`. A service set up through the system's service manager keeps its files where that system expects them, such as `/etc` and `/var/lib`. A distribution package uses its distribution's directories and service conventions in place of the machine column. An account's own files stay in the account column.
+
+|Purpose|One account|The machine, installed locally|
+|-------|-----------|------------------------------|
+|Command|`~/.local/bin`|`/usr/local/bin`|
+|Helper|Build's helper directory, otherwise `~/.local/lib/PRODUCT`|Build's helper directory, otherwise `/usr/local/lib/PRODUCT`|
+|Library|`~/.local/lib/PRODUCT`, or `~/.local/lib` when published for other products|`/usr/local/lib/PRODUCT`, or `/usr/local/lib` when published for other products|
+|Resource|`~/.local/share/PRODUCT`|`/usr/local/share/PRODUCT`|
+|Documentation|`~/.local/share/doc/PRODUCT`|`/usr/local/share/doc/PRODUCT`|
+|Licence|`~/.local/share/doc/PRODUCT`|`/usr/local/share/doc/PRODUCT`|
+|Source|`~/.local/src/PRODUCT`|`/usr/local/src/PRODUCT`|
+|Setting|`~/.config/PRODUCT`|`/usr/local/etc/PRODUCT`|
+|Credential|Registered private store|Registered private store|
+|Record|`~/.local/share/PRODUCT` for internal records, `~/.var` for lasting collections owned in parts by several accounts|`/var/local/lib/PRODUCT`|
+|Recovery copy|Independent storage the owner registers|Independent storage the owner registers|
+|State|`~/.local/state/PRODUCT`|`/var/local/lib/PRODUCT` for progress, `/var/local/log/PRODUCT` for logs|
+|Cache|`~/.cache/PRODUCT`|`/var/local/cache/PRODUCT`|
+|Scratch|Assigned temporary directory|Assigned temporary directory|
+|Runtime|`XDG_RUNTIME_DIR` for login-lived files, otherwise the service's runtime directory|`/run/PRODUCT` for the service lifetime|
+|Delivery|Recipient's chosen place|Recipient's chosen place|
+
+The XDG Base Directory Specification 0.8 describes account bases, runtime storage and local commands. This repository chooses `~/.local/lib`, `~/.local/share/doc` and `~/.local/src` by analogy with their machine counterparts and `~/.var` by analogy with `/var`. The subdivisions of `/var/local` and the placement of licences with documentation are this repository's own choices. Use the build's configured directories where supplied. Keep personal documents where their owner chooses.
+
+With the same directory choices installed files have the same relative names below `~/.local` and `/usr/local`. Changing scope also requires matching installation destinations, ownership and reader paths.
 
 **Table (Instructions and state by harness)** · `tab:oper:session-places`
 
