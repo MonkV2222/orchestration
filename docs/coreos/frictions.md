@@ -39,7 +39,7 @@ Global ``Enforcing`` does not show whether an exercised domain is permissive. In
 
 **Hint (Missing policy utilities)** · `hint:coreos:policy-utilities`
 
-FCOS had neither `semanage` nor `setools`. Edit the local login and file-context stores and rebuild with `semodule -B` for the illustrated FCOS path; query policy with containerised setools against a copy of `/etc/selinux/targeted/policy/policy.*`. Loop workspace placement follows the home-local recipe; the optional shared application-data case has its own label requirements (`warn:coreos:workspace-labels`).
+FCOS had neither `semanage` nor `setools`. Edit the local login and file-context stores and rebuild with `semodule -B` for the illustrated FCOS path; query policy with containerised setools against a copy of `/etc/selinux/targeted/policy/policy.*`. Checkout placement follows the home-local recipe; the optional shared application-data case has its own label requirements (`warn:coreos:workspace-labels`).
 
 **Observation (Python layering)** · `obs:coreos:python-layering`
 

@@ -56,7 +56,7 @@ Use the [storage proposal](proposals/persistent-node-storage.md) for design opti
 
 Select the latest Fedora CoreOS stable stream release for this installation (`guide:coreos:bare-metal-server-guides`). Record the release and image identity. Keep reviewed Butane, generated Ignition identity and versioned increments on the workstation. Set the Zincati window. Prepare the account and access declarations below before first boot. See [security posture](security-posture.md) and [deployment topology](spec/deployment.md).
 
-Provide disk space for `/var`, homes, workspaces, caches and targets. Reserve memory-backed temporary storage for small bounded control files. Use private disk-backed `TMPDIR` for builds, downloads, links, tests and bulk transfers.
+Provide disk space for `/var`, homes, checkouts, caches and targets. Reserve memory-backed temporary storage for small bounded control files. Use private disk-backed `TMPDIR` for builds, downloads, links, tests and bulk transfers.
 
 For a persistent mirror return to (`sec:rootserver:storage-layout`) before writing. Running the single-disk example installer on each drive in turn would erase both without building the mirror.
 
@@ -182,7 +182,7 @@ sudo systemd-run --wait --pipe --collect -- rpm-ostree install --idempotent PACK
 sudo systemd-run --wait --pipe --collect -- rpm-ostree apply-live
 ```
 
-Exclude a package already supplied by the base image or deliberately use `--allow-inactive`; one inactive package can otherwise fail the batch. Keep account data under `/var/home/ACCOUNT`, where it inherits `user_home_t`, rather than relabeling an arbitrary `/var` workspace. For Toolbx and privileged rootless containers, install the narrow `staff_r` authorization for `spc_t`, then verify both ordinary and privileged cases; do not broaden it into an unrelated allow policy:
+Exclude a package already supplied by the base image or deliberately use `--allow-inactive`; one inactive package can otherwise fail the batch. Keep account data under `/var/home/ACCOUNT`, where it inherits `user_home_t`, rather than relabeling an arbitrary `/var` directory. For Toolbx and privileged rootless containers, install the narrow `staff_r` authorization for `spc_t`, then verify both ordinary and privileged cases; do not broaden it into an unrelated allow policy:
 
 ```bash
 printf '%s\n' '(roletype staff_r spc_t)' | sudo tee /etc/selinux/staff_spc.cil >/dev/null
@@ -394,7 +394,7 @@ Before general access and after each replay, run the persistent storage probe in
 
 4. Test the selected door from outside. Repeat the listener matrix for external accounts. Record unselected routes.
 
-5. **Loop isolation.** As `LOOP_A`, attempts to list or read `/var/home/LOOP_B`, its `.ssh`, cache, target, hub, and workspace fail. Ownership and SELinux agree; a discretionary-permission failure alone is not used to excuse a wrong label. Test fresh SSH and lingering-manager temporary views, any selected quota limits and inventory coverage (`sec:rootserver:account-temporary-storage`). Record process visibility separately through both kernel and manager interfaces; home privacy does not establish process privacy (`sec:rootserver:process-visibility`).
+5. **Loop isolation.** As `LOOP_A`, attempts to list or read `/var/home/LOOP_B`, its `.ssh`, cache, target, hub, and checkouts fail. Ownership and SELinux agree; a discretionary-permission failure alone is not used to excuse a wrong label. Test fresh SSH and lingering-manager temporary views, any selected quota limits and inventory coverage (`sec:rootserver:account-temporary-storage`). Record process visibility separately through both kernel and manager interfaces; home privacy does not establish process privacy (`sec:rootserver:process-visibility`).
 
 6. Verify tool resolution and hub checkout as each loop. Deny peer writes to the hub. Check workstation access by alias.
 

@@ -322,7 +322,7 @@ sec | sec:server:bootstrap-and-storage | Bootstrap and storage | Organize epheme
 sec | sec:server:execution-and-reporting | Execution and reporting | Organize server-first runs, wrapper evidence, priority, budgets, and callbacks.
 sec | sec:server:hub-and-trust | Hub and trust | Organize source transfer, returned data, quarantine, review, and trusted verdicts.
 def | def:server:shared-instance | Definition (Shared instance) | Define a compute host whose resources and lifecycle are shared across isolated loops.
-def | def:server:loop-account | Definition (Loop account) | Define the Unix identity and private mutable workspace assigned to one superloop.
+def | def:server:loop-account | Definition (Loop account) | Define the Unix identity and private mutable storage assigned to one superloop, including its node work area.
 def | def:server:server-registry | Definition (Server registry) | Define the mutable runbook that owns aliases, capabilities, restrictions, and current identities.
 def | def:server:git-hub | Definition (Git hub) | Define the bare server repository used only as a branch transport boundary.
 def | def:server:quarantined-reference | Definition (Quarantined reference) | Define a host-side ref namespace that cannot become trusted state without review.
@@ -336,13 +336,13 @@ rule | rule:server:filesystem-quota-accounting | Rule (Filesystem quota accounti
 rule | rule:server:persistent-node-storage-classes | Rule (Persistent node storage classes) | Mirror the recovery core and durable data, with account storage classified by path.
 req | req:server:durable-data-in-declared-directory | Requirement (Durable data in the declared directory) | Keep all and only irreplaceable account data in the declared durable directory.
 rule | rule:server:shared-toolchains-private-caches | Rule (Shared toolchains, private caches) | Share immutable toolchains while keeping package caches and build targets loop-owned.
-rule | rule:server:disk-backed-workspace | Rule (Disk-backed workspace) | Place large work, temporary data, and caches under the assigned persistent-size workspace surface.
+rule | rule:server:disk-backed-workspace | Rule (Disk-backed node work area) | Place large work, temporary data, and caches under the assigned persistent-size node work area.
 rule | rule:server:disposable-build-artifacts | Rule (Disposable build artifacts) | Permit removal of loop-owned targets while protecting shared tools and source evidence.
 rule | rule:server:server-first-computation | Rule (Server-first computation) | Send routine builds, tests, and heavy checks to the compute domain.
 rule | rule:server:minimum-build-priority | Rule (Minimum build priority) | Run batch build workloads at the lowest scheduling priority available in the domain.
 rule | rule:server:lighter-node-placement | Rule (Lighter-node placement) | Place each launch on the lighter registered node by current load.
 spec | spec:server:run-wrapper | Specification (Run wrapper) | Require every server command to relay child evidence and append the stable terminal report.
-req | req:server:wall-and-space-reporting | Requirement (Wall and space reporting) | Record exit, elapsed wall time, temporary-space remainder, and workspace remainder.
+req | req:server:wall-and-space-reporting | Requirement (Wall and space reporting) | Record exit, elapsed wall time, temporary-space remainder, and free space in the node work area.
 rule | rule:server:gateway-served-iteration | Rule (Gateway-served iteration) | Run a Rust-iterating lane's server rounds through the registered lane gateway.
 rule | rule:server:budgeted-server-run | Rule (Budgeted server run) | Give every recurring server action an expected duration and tolerance.
 proto | proto:server:remote-callback | Protocol (Remote callback) | Record detached work before submission and report its outcome or missing evidence.

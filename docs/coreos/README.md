@@ -39,7 +39,7 @@ An experimental server receives key-only access, a firewall, separate identities
 1. `README.md` — fictional scope, fixture vocabulary and reading order (`guide:coreos:bare-metal-server-guides`).
 2. `boot.md` — hardware, deployment rules, reboot rehearsal and identity pinning (`guide:coreos:boot`).
 3. `butane.md` — the installation file, block annotations and first-boot additions (`guide:coreos:butane`).
-4. `increments.md` — identities, workspaces, user managers, ceilings, supervision, networking, replicas and watchdogs (`guide:coreos:increments`).
+4. `increments.md` — identities, shared project directories, user managers, ceilings, supervision, networking, replicas and watchdogs (`guide:coreos:increments`).
 5. `data-services.md` — the backup increment and the database, datastore, messaging and durable-execution increments (`guide:coreos:data-services`).
 6. `frictions.md` — illustrated FCOS frictions, workarounds and upstream references (`guide:coreos:frictions`).
 7. `operations.md` — restore and rescue procedures, update coordination, monitoring and lessons (`guide:coreos:operations`).

@@ -1180,7 +1180,7 @@ This part owns the correspondence contract among registered accounts of one root
 
 ## Scope and account names · `sec:nodemail:service-scope`
 
-These statements bind a node that provides the node-local mail service. They require no estate to provide one and assert no installed implementation. Adoption defines the contract, not permission to deploy. An implementation lands only through the trusted final gate (`inv:architecture:trusted-final-gate`). The service's access to correspondence grants no general access to a loop's private workspace (`inv:server:per-loop-isolation`). Eligibility for mail registration does not require every system or non-login account to receive a mailbox. Service access, lifecycle representation and recovery mechanisms belong to their design and deployment evidence, not to an inferred extension of the host protocol.
+These statements bind a node that provides the node-local mail service. They require no estate to provide one and assert no installed implementation. Adoption defines the contract, not permission to deploy. An implementation lands only through the trusted final gate (`inv:architecture:trusted-final-gate`). The service's access to correspondence grants no general access to a loop's private surfaces (`inv:server:per-loop-isolation`). Eligibility for mail registration does not require every system or non-login account to receive a mailbox. Service access, lifecycle representation and recovery mechanisms belong to their design and deployment evidence, not to an inferred extension of the host protocol.
 
 **Definition (Node address)** · `def:nodemail:address`
 
@@ -2017,7 +2017,7 @@ A loop account is one kind of compute account (`def:server:loop-account`).
 
 **Definition (Loop account)** · `def:server:loop-account`
 
-A loop account is the operating-system security principal and private mutable workspace assigned to exactly one superloop. It owns that loop's home state, work tree, temporary data, package cache, build targets, process set, and authentication material. Its current system identity and storage placement are registry facts. Reusing one loop account for another superloop, or allowing a superloop to conduct routine work through a management identity, violates this definition.
+A loop account is the operating-system security principal and private mutable storage assigned to exactly one superloop, its node work area (`def:oper:node-work-area`) included. It owns that loop's home state, work tree, temporary data, package cache, build targets, process set, and authentication material. Its current system identity and storage placement are registry facts. Reusing one loop account for another superloop, or allowing a superloop to conduct routine work through a management identity, violates this definition.
 
 **Definition (Server registry)** · `def:server:server-registry`
 
@@ -2097,7 +2097,7 @@ For loop accounts, this makes the process boundary of (`inv:server:per-loop-isol
 
 ## Bootstrap and storage · `sec:server:bootstrap-and-storage`
 
-This division makes loss and partial setup recoverable while preserving per-loop ownership. It classifies toolchains, workspaces, caches, and build artifacts by mutability and cleanup authority rather than by current paths or sizes.
+This division makes loss and partial setup recoverable while preserving per-loop ownership. It classifies toolchains, checkouts, caches, and build artifacts by mutability and cleanup authority rather than by current paths or sizes.
 
 **Protocol (Ephemeral bootstrap)** · `proto:server:ephemeral-bootstrap`
 
@@ -2105,11 +2105,11 @@ An empty, restarted, or partially configured shared instance is restored in this
 
 1. Read the current registry on the trusted host, validate its owner and freshness, select only a registered management alias, and stop if a required restriction or input is unresolved.
 2. Transfer the trusted bootstrap program, execution wrapper, and declared account, authentication, storage, tool, and hub inputs through the management boundary; instance-local remnants are not accepted as inputs.
-3. Invoke the transferred wrapper around bootstrap, then reconcile each loop account, private home, loop workspace, authentication set, and ownership boundary, creating only missing state and correcting drift.
+3. Invoke the transferred wrapper around bootstrap, then reconcile each loop account, private home, loop’s node work area, authentication set, and ownership boundary, creating only missing state and correcting drift.
 4. Reconcile management-owned immutable toolchains, disk accounting helpers, and bare hubs; then make shared tools read-only to loop accounts.
 5. Establish each loop's disk-backed temporary area, private package cache, private build targets, and disposable clone, and verify that environment selection cannot fall back to a constrained system temporary surface.
 6. Repopulate each hub from reviewed host source, force each disposable clone to its declared input object, remove residual work-tree state, and prove that the resulting clone is clean.
-7. Audit account isolation, management separation, tool ownership, workspace selection, wrapper reporting, and hub object identity. At first setup and at each repeated setup, also audit filesystem quota accounting (`rule:server:filesystem-quota-accounting`). For this check a restart alone does not count as repeated setup. Admit routine work only when every check passes and the bootstrap evidence names the registry revision used.
+7. Audit account isolation, management separation, tool ownership, node work area selection, wrapper reporting, and hub object identity. At first setup and at each repeated setup, also audit filesystem quota accounting (`rule:server:filesystem-quota-accounting`). For this check a restart alone does not count as repeated setup. Admit routine work only when every check passes and the bootstrap evidence names the registry revision used.
 
 **Requirement (Idempotent bootstrap)** · `req:server:idempotent-bootstrap`
 
@@ -2181,17 +2181,17 @@ Each loop keeps in its account's declared durable directory all data it cannot r
 
 Management may install one immutable toolchain set for compatible loops to read and execute. Loop accounts shall not update it, place extensions in it, or select an unregistered version. Tool selection and update provenance are registry and bootstrap evidence.
 
-Every package cache, build target, incremental state store, and generated dependency state is owned privately by one loop account under its assigned workspace. No cache key, lock, writable directory, or environment fallback may redirect a loop into another loop's state or into the shared toolchain store.
+Every package cache, build target, incremental state store, and generated dependency state is owned privately by one loop account under its assigned node work area. No cache key, lock, writable directory, or environment fallback may redirect a loop into another loop's state or into the shared toolchain store.
 
-**Rule (Disk-backed workspace)** · `rule:server:disk-backed-workspace`
+**Rule (Disk-backed node work area)** · `rule:server:disk-backed-workspace`
 
-Large source work, temporary data, downloads, package caches, build targets, logs, and generated artifacts shall reside on the loop's assigned disk-backed workspace surface. The system temporary surface is reserved for small bounded control data and shall not receive a build or bulk transfer. Disk-backed describes placement and capacity behavior, not durability across instance replacement.
+Large source work, temporary data, downloads, package caches, build targets, logs, and generated artifacts shall reside on the loop's assigned disk-backed node work area. On a persistent node, what cannot be rebuilt or fetched again goes to the declared durable directory instead (`req:server:durable-data-in-declared-directory`). The system temporary surface is reserved for small bounded control data and shall not receive a build or bulk transfer. Disk-backed describes placement and capacity behavior, not durability across instance replacement.
 
-Before a large action, the wrapper or caller verifies that the assigned workspace is mounted as declared, is owned by the loop account, and has the required run-specific margin. Missing placement, fallback to the system temporary surface, or insufficient margin prevents launch and is reported as evidence.
+Before a large action, the wrapper or caller verifies that the assigned node work area is mounted as declared, is owned by the loop account, and has the required run-specific margin. Missing placement, fallback to the system temporary surface, or insufficient margin prevents launch and is reported as evidence.
 
 **Rule (Disposable build artifacts)** · `rule:server:disposable-build-artifacts`
 
-Loop-owned build targets and regenerable temporary artifacts may be removed at campaign boundaries or to recover workspace margin. Cleanup must resolve one loop and one artifact class before deletion, exclude source objects, hubs, shared tools, authentication material, run reports, and retained review evidence, and record what class was reclaimed.
+Loop-owned build targets and regenerable temporary artifacts may be removed at campaign boundaries or to recover space in the node work area. Cleanup must resolve one loop and one artifact class before deletion, exclude source objects, hubs, shared tools, authentication material, run reports, and retained review evidence, and record what class was reclaimed.
 
 When space falls below a run's declared margin, new heavy work stops, current usage is measured, and only authorized disposable classes are reclaimed. Space is measured again before work resumes. If the margin remains insufficient, the run returns the measurements and waits for a storage-policy decision rather than widening cleanup scope.
 
@@ -2247,7 +2247,7 @@ The exact stream, field order, field meanings, status relation, and terminal lin
 
 **Requirement (Wall and space reporting)** · `req:server:wall-and-space-reporting`
 
-Each completed or failed server run records the returned status, elapsed wall duration, remaining capacity on the system temporary surface, and remaining capacity on the assigned workspace surface. For wrapped runs, measurements are taken at the wrapper boundary after child output is drained, are bound to the same run identity, and remain present on non-success paths. A registered gate retains these observations in its declared measurement evidence without changing its terminal line shape (`spec:server:run-wrapper`).
+Each completed or failed server run records the returned status, elapsed wall duration, remaining capacity on the system temporary surface, and remaining capacity on the assigned node work area. For wrapped runs, measurements are taken at the wrapper boundary after child output is drained, are bound to the same run identity, and remain present on non-success paths. A registered gate retains these observations in its declared measurement evidence without changing its terminal line shape (`spec:server:run-wrapper`).
 
 An unavailable, stale, malformed, or wrong-surface measurement is a wrapper failure, not an unknown value that may be omitted or guessed. The terminal report contract is the evidence for completion, duration, and space (`[TOOLS-req:output:result-after-exit]`).
 
@@ -2265,7 +2265,7 @@ Budget expiry and stalled progress are distinct observations. Continued log move
 
 Detached server work returns control through this sequence:
 
-1. Allocate a run identity, private append-only log, and completion marker in the loop workspace, and record the expected duration, tolerance, movement interval, and silence threshold. Before submission write down the registered alias, run identity, evidence paths, marker, owner and absolute UTC deadline (`proto:dispatch:log-eater-callback`). Before detaching a round that may outlive the step, the worker records these details in its workspace under the parent duty (`rule:dispatch:lane-callback-coverage`).
+1. Allocate a run identity, private append-only log, and completion marker in the loop's node work area or, for evidence that only a persistent node holds, in its declared durable directory (`req:server:durable-data-in-declared-directory`), and record the expected duration, tolerance, movement interval, and silence threshold. Before submission write down the registered alias, run identity, evidence paths, marker, owner and absolute UTC deadline (`proto:dispatch:log-eater-callback`). Before detaching a round that may outlive the step, the worker records these details in the place the parent duty names (`rule:dispatch:lane-callback-coverage`).
 2. Launch the job through the declared execution/report chain (`spec:server:run-wrapper`) so that it atomically publishes the completion marker only after child evidence and the terminal report are durable.
 3. Before yielding, the loop confirms that the duty has an observer (`rule:dispatch:lane-callback-coverage`). Keep any foreground wait required by the worker’s brief.
 4. The observer checks completion and log movement through the runbook's bounded calls. For a gate it polls the declared output for progress, total and exit lines until the gate exit line appears; on completion it relays the final evidence for the session to take once, on silence or the absolute UTC deadline it reports the missing evidence, and on budget excess with movement it reports an over-budget observation without inventing completion.

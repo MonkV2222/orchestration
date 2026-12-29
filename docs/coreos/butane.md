@@ -197,7 +197,7 @@ The empty `/var/lib/systemd/linger/example-agent-1` file enables that account’
 - Add the `multi-user.target.wants` entry pulling in `network-online.target` (`tab:coreos:fcos-frictions`).
 - Preserve the login store, sudoers, SSH FIFO fix, container-role module and identity unit from (`setup:coreos:first-boot-identity`); later identity increments keep that same boundary (`listing:coreos:identity-increment`).
 - Declare the required package layer and its system-context first-boot unit before Zincati, checking the live and staged deployment states separately (`obs:coreos:python-layering`).
-- Declare loop accounts from the registry with home-local hubs and workspaces at mode 0750, private temporary roots and lingering managers; a compute-only role omits production services, backups and an application tunnel with the omission recorded (`sec:rootserver:the-door`).
+- Declare loop accounts from the registry with home-local hubs and checkouts at mode 0750, private temporary roots and lingering managers; a compute-only role omits production services, backups and an application tunnel with the omission recorded (`sec:rootserver:the-door`).
 - Fold the revised ceilings and other host-level increments into Butane or a first-boot unit so reinstalling reproduces the post-install state (`tab:coreos:slice-ceilings`).
 
 **Listing (Translation and installation)** · `listing:coreos:install-command`
