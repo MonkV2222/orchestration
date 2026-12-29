@@ -167,7 +167,7 @@ dec | dec:mail:sender-fairness-not-promised | Decision (Sender fairness is not p
 dec | dec:mail:delivery-names-without-global-order | Decision (Delivery names have no global order) | A never-reused global instant and a timestamp shared by both copies are not promised.
 proto | proto:mail:deliver | Protocol (Delivery and sender completion) | Give before sender completion, with named syncs and duplicate-tolerant restart.
 dec | dec:mail:duplicate-delivery-accepted | Decision (Duplicate delivery is accepted) | Delivery exactly once is not promised.
-dec | dec:mail:workspace-loss-accepted | Decision (Workspace loss is accepted) | Recovery of bytes removed with a workspace is not promised.
+dec | dec:mail:workspace-loss-accepted | Decision (Loss of a worker tree is accepted) | Recovery of bytes removed with a worker tree is not promised.
 def | def:mail:records | Definition (Service records) | Keep protected own-loop receipts, time order and retained execution evidence.
 dec | dec:mail:ordinary-delivery-history-not-kept | Decision (Ordinary delivery history is not kept) | A general delivery journal and thirty-day terminal history are not promised.
 dec | dec:mail:receipts-bind-words-not-carriers | Decision (Receipts bind words, not carriers) | Proof that a particular file was the delivered inode is not promised.
@@ -272,7 +272,7 @@ sec | sec:lanes:launch-and-gate | Launch and gate | Organize fresh creation, fir
 sec | sec:lanes:work-and-verification | Work and verification | Organize work steps, verify rounds, corrections, and evidence.
 sec | sec:lanes:observation-and-recovery | Observation and recovery | Organize event growth, capture offsets, diagnostic verdicts, stalls, and runaways.
 sec | sec:lanes:completion | Completion | Organize step markers, reports, budgets, and terminal acceptance.
-def | def:lanes:host-worker | Definition (Host worker) | Define the shared subordinate identity, workspace and provenance and outward-effect limitations.
+def | def:lanes:host-worker | Definition (Host worker) | Define the shared subordinate identity, worker tree and provenance and outward-effect limitations.
 rule | rule:lanes:worker-arrival-activation | Rule (Worker arrival activation) | Bind the prepared arrival form only after coordinated prerequisites, without excusing existing gaps.
 def | def:lanes:lane | Definition (Lane) | Define one durable dispatched Codex execution with a run directory and resumable thread.
 def | def:lanes:run-directory | Definition (Run directory) | Define the durable evidence root for events, reports, messages, offsets, and step state.

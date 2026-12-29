@@ -86,6 +86,6 @@ A loop's automatic session memory lives in ``memory/`` in its loop home, beside 
 
 **Rule (Loop notes home)** · `rule:environment:loop-notes-home`
 
-A loop keeps session-owned notes at mode 0700 in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its launch face. The face’s tracked files are specified by (`rule:oper:face-history`). Workers keep their task evidence in the workspace granted by their brief, not in the session's memory or face.
+A loop keeps session-owned notes at mode 0700 in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its face. The face’s tracked files are specified by (`rule:oper:face-history`). Workers keep their task evidence in their assigned worker tree or, for an in-harness subagent, the place its brief allows, not in the session's memory or face.
 
 {{overlay:sec:environment:instance-profile}}
