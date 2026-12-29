@@ -78,7 +78,7 @@ A tool is first looked for on the `PATH` of an existing toolbox and used directl
 
 **Rule (Face instructions)** · `rule:environment:face-instructions-agents-md`
 
-A loop's face carries its instructions in ``AGENTS.md``, which Codex, Claude and Antigravity read, with no vendor-named instruction file beside it. One source prevents divergent instructions between harnesses. Dispatched workers receive their own brief and charter rather than the face's instructions (`pref:environment:audience`).
+A loop's face, the directory where its top-level session starts, carries its instructions in ``AGENTS.md``, which Codex, Claude and Antigravity read, with no vendor-named instruction file beside it. One source prevents divergent instructions between harnesses. Dispatched workers receive their own brief and charter rather than the face's instructions (`pref:environment:audience`).
 
 **Rule (Loop memory home)** · `rule:environment:loop-memory-home`
 
