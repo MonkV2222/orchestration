@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The [specification reading order](docs/spec/assembly.md) now lists the missing part on mail among compute-node accounts. The [infrastructure index](docs/examples/infra/README.md) now lists the second SSH service example it omitted. Two [example pages](docs/examples/README.md) linked to guides that readers of separate copies could not reach. Both pages now tell readers to look in the generic repository. Compatibility: no installation changes are needed.
 - Removed a resolved backlog item about sandbox validation. Launch and recovery already apply sandbox checks where applicable (`def:lanes:sandbox-modes`), (`proto:lanes:fresh-launch`), (`proto:lanes:read-back-resume`). No change to worker settings is needed.
 - Closed the move guidance items covering ordinary restarts and rescue (`sec:nodemove:route`), rehearsal evidence, inventory seals and attendance (`sec:nodemove:rehearse`). Whether the rescue test may ever depend on the circumstances stays open.
 - Correct the documented runs root. The person registers it for the loop and the launch passes its absolute path in `LANE_RUNS_ROOT` (`rule:oper:loop-owner-inputs`). Compatibility: a launch relying on the former documented default must supply the registered root. Existing runs stay in place.

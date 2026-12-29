@@ -1,6 +1,6 @@
 # Fictional instance repository · `guide:examples:instance`
 
-The enclosing source collection is the [generic documentation guide](../README.md); this fixture keeps its own owner and fictional import snapshot.
+If you are reading these examples in the generic repository, return to the [enclosing guide](../README.md). This fixture keeps its own owner and fictional import snapshot.
 
 This is a fictional instance repository for the `alpha` loop, uid 2001, launched from the `dev/alpha` face. It follows version 1 of the instance contract in `instance-contract.toml`; every name, host, session and fingerprint in this tree is a fixture to replace before use.
 

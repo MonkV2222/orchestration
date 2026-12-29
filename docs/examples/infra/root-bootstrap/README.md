@@ -2,7 +2,7 @@
 
 Reading order and parent: (`guide:examples:infrastructure`).
 
-This directory supplies documentation only. It contains no executable account provisioner, private registry, keys, policy module, filesystem-admission helper or service installer. The public CoreOS examples illustrate installation inputs and increments; they are not a complete replay kit for every selection in the [root-full setup guide](../../../root-full-server-setup.md).
+This directory supplies documentation only. It contains no executable account provisioner, private registry, keys, policy module, filesystem-admission helper or service installer. The public CoreOS examples illustrate installation inputs and increments; they are not a complete replay kit for every selection in the root-full setup guide, ``docs/root-full-server-setup.md`` in the generic repository.
 
 ## Inputs and implementation · `sec:examplebootstrap:inputs-and-implementation`
 

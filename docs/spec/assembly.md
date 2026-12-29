@@ -415,6 +415,7 @@ gate | gate:conformance:specification-conformance | Gate (Specification conforma
 |[Architecture and authority](architecture.md)|(`spec:architecture:architecture-and-authority`)|
 |[Dispatch and supervision](dispatch.md)|(`spec:dispatch:dispatch-and-supervision`)|
 |[Superloop mail system](mail.md)|(`spec:mail:superloop-mail-system`)|
+|[Mail among compute-node accounts](node-mail.md)|(`spec:nodemail:node-mail-system`)|
 |[Hook state machines](hooks.md)|(`spec:hooks:hook-state-machines`)|
 |[Worker-lane lifecycle](lanes.md)|(`spec:lanes:worker-lane-lifecycle`)|
 |[Server execution and trust](server.md)|(`spec:server:server-execution-and-trust`)|
