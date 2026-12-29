@@ -95,7 +95,7 @@ Prove rescue activation, hardware reset and any provider console path (`pre:core
 
 Before each load, identify where a reset will land. Set the hardware timeout and read back the remaining time. Keep a driver that stops the timer on initialization out of the incoming kernel until the recovery checks pass. Verify its absence at first login. Disarm only after confirming the expected system within the deadline. If that fails, let the planned reset act. A software restart timer can protect a login change only while the system can still restart itself.
 
-**Measure the selected copy on the live source.** Use the actual filters. Count hard links once within a transfer that preserves them and again across transfers. Allow for lost extent sharing, sparse files, metadata and file counts. Check peak demand against formatted space including updates. On a split, data destined for the old drive waits on the new one until the join. Time one verified copy, then two together on comparable data. Measure launch through completion, CPU share, pressure, device throughput and latency. NVMe busy time can hide parallel capacity.
+**Measure the selected copy on the live source.** Use the actual filters. Count hard links once within a transfer that preserves them and again across transfers. Allow for lost extent sharing, sparse files, metadata and file counts. Check peak demand against formatted space including updates. On a split, data destined for the old drive waits on the new one until the join. Time one verified copy from launch through completion. To judge whether copies can overlap safely, you can then time two together on comparable data. Compare CPU share, pressure, device throughput and latency. NVMe busy time can hide parallel capacity.
 
 Explain each limit. Is it a share of the pool or a ceiling against a runaway writer? A project may charge a shared extent in full to every file that references it. In that case the charge cannot tell you the physical share. Check account limits and pool capacity separately. Allow room for growth through the notice period. Resolve every overrun, narrow margin and unlisted exclusion before setting a date.
 
@@ -113,7 +113,7 @@ Pause conflicting external polls while retaining rescue alarms. Record how to re
 
 Before destructive work, verify stable device paths, serials, geometry, array membership and live mounts. Kernel drive names can change across starts. On a running mirror check member agreement, health and synchronization. Investigate unexpected changes in event counts. A clean transition can lower a counter, so yesterday’s value is no floor.
 
-Prepare the [installation](root-full-server-setup.md) with the same persistent holds and ordinary entry closed. Use the setup guide from Recovery onward. Before first start, place the retained host keys or independently record the new fingerprints. When both systems occupy one machine, verify distinct boot array names. Preserve firmware selection until the signed switch. For a split, point the loader installed on the isolated member at the old system and read back its entries.
+Prepare the [installation](root-full-server-setup.md) with the same persistent holds and ordinary entry closed. Use the setup guide from Recovery onward. Verify accounting or a bounded exception before each destination filesystem enters service (`rule:server:filesystem-quota-accounting`). Before first start, place the retained host keys or independently record the new fingerprints. When both systems occupy one machine, verify distinct boot array names. Preserve firmware selection until the signed switch. For a split, point the loader installed on the isolated member at the old system and read back its entries.
 
 For an independent destination, install without touching the old drive. On a spare drive, use the rehearsed kernel load to avoid switching firmware selection early.
 
@@ -123,7 +123,7 @@ Verify the host key on a fresh recovery login. Check each destination mount’s 
 
 Prove the source has no writers. Protect the underlying array against writes. Check for a clean filesystem log after orderly shutdown. If replay is necessary, perform it on a disposable overlay, never on the only copy. Use the consistent view as the read-only source. Stop if consistency is uncertain. Record its event counts.
 
-Start heavy slices early, splitting by entries and bytes across independent paths with links intact. Increase overlap while throughput improves and recovery responds promptly. On failure stop launches and locate running jobs.
+You can copy and verify independent trees in slices or work serially. The slowest slice sets a lower bound on elapsed time. If you split the work, divide it by entries and bytes, keep hard-linked files in one slice and start the largest first. Increase overlap only while throughput improves and recovery responds promptly. On failure stop launches and locate running jobs.
 
 If you have verified that the destination is empty, consider copying without first comparing contents. Always compare in full afterwards. Flush writes and evict cached pages only for destinations where you have tested that procedure. If verification would otherwise read cached pages, finish copying before starting the independent read from storage.
 
@@ -171,7 +171,7 @@ Never start each member alone in turn as an acceptance test. Each start can crea
 
 ## Reopen and account for the result · `sec:nodemove:reopen`
 
-Remove test arguments and timer settings. Make an attended restart so the final boot arguments take effect. Prove a fresh recovery login on that configuration. Check the running root and every array member again. Compare installed allocation records with the registry and mounts. Verify coverage and admission (`inv:server:storage-admission-coverage`), (`inv:server:recorded-storage-admission`). Repeat the setup guide’s accounting probes. Check labels, quotas and services. Confirm a held account is refused while recovery administration still enters.
+Remove test arguments and timer settings. Make an attended restart so the final boot arguments take effect. Prove a fresh recovery login on that configuration. Check the running root and every array member again. Compare installed allocation records with the registry and mounts. Verify coverage and admission (`inv:server:storage-admission-coverage`), (`inv:server:recorded-storage-admission`). Repeat the setup guide’s accounting probes on the final mounts (`rule:server:filesystem-quota-accounting`). Check labels, any selected limits and services. Confirm a held account is refused while recovery administration still enters.
 
 Sign before opening. Keep a recovery session open. On every route, use the individual hold tested before scheduling. Decide which accounts to release before lifting the general hold.
 

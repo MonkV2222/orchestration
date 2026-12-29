@@ -332,6 +332,7 @@ inv | inv:server:per-loop-isolation | Invariant (Per-loop isolation) | Give ever
 proto | proto:server:ephemeral-bootstrap | Protocol (Ephemeral bootstrap) | Restore accounts, keys, loop roots, shared tools, and hub state from trusted host inputs.
 req | req:server:idempotent-bootstrap | Requirement (Idempotent bootstrap) | Permit safe reapplication after restart or partial setup without duplicating state.
 rule | rule:server:host-is-restore-source | Rule (Host is restore source) | Keep host-held bootstrap authority separate from recovery of durable server data.
+rule | rule:server:filesystem-quota-accounting | Rule (Filesystem quota accounting) | Measure each filesystem's use or record a bounded exception and check coverage at first setup, at each repeated setup and when the registry's storage selections change after adoption.
 rule | rule:server:persistent-node-storage-classes | Rule (Persistent node storage classes) | Mirror the recovery core and durable data, with account storage classified by path.
 req | req:server:durable-data-in-declared-directory | Requirement (Durable data in the declared directory) | Keep all and only irreplaceable account data in the declared durable directory.
 rule | rule:server:shared-toolchains-private-caches | Rule (Shared toolchains, private caches) | Share immutable toolchains while keeping package caches and build targets loop-owned.

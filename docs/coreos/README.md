@@ -24,7 +24,7 @@ Keep one installation file (`listing:coreos:butane-file`) and versioned, idempot
 
 **Remark (Estate boundary and FCOS differences)** · `rem:coreos:estate-boundary`
 
-Follow the [root-full baseline](../root-full-server-setup.md) for custody, confined logins and rescue. Keep hubs, checkouts and caches in homes. Reserve shared project trees for optional applications. Separate the outbound application tunnel from any site WireGuard door (`sec:rootserver:the-door`).
+Follow the [root-full baseline](../root-full-server-setup.md) for custody, confined logins, rescue and filesystem accounting (`rule:server:filesystem-quota-accounting`). Keep hubs, checkouts and caches in homes. Reserve shared project trees for optional applications. Separate the outbound application tunnel from any site WireGuard door (`sec:rootserver:the-door`).
 
 **Remark (Execution and authority)** · `rem:coreos:execution-authority`
 

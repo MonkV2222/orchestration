@@ -25,6 +25,7 @@ The following fictional selections illustrate the fields to complete privately; 
 |Durable account data|``/var/home/analysis/.var`` on a mirrored durable filesystem|Filesystem identity and source root, ownership, retention authority, off-node copy and restore result|
 |Working data|Remaining account home on single-copy storage|Backing filesystem, free bytes and inodes, account budget and disposable classes|
 |Temporary data|Private disk-backed ``TMPDIR``; literal ``/tmp`` handled separately|Session mount view, quota evidence and cleanup policy|
+|Accounting|User quotas on shared root. Separate XFS projects for each account's trees on the shared pool. Boot and firmware assigned to the system alone. The system's runtime filesystem ``/run`` is shared and excepted because no setting open to the installation enables quotas. Session and container memory filesystems each assigned to the one account they serve, measured by their own usage.|Identifiers, methods and current usage. For boot and firmware the date, coverage, method and result of the search for paths open to compute accounts. For ``/run`` its type, path, what mounts it, ground and mount size. For sessions the size per instance and for containers the effective memory ceiling per account.|
 
 Record failure cases as untested until exercised. A planned mount is not a mounted filesystem; a quota is not reserved space; a mirror is not an off-node copy.
 

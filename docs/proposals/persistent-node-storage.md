@@ -10,7 +10,7 @@ Keep recovery usable when working storage fails. Deny a writer the chance to use
 
 ## Proposed layout · `sec:persistentstorage:layout`
 
-Follow (`rule:server:persistent-node-storage-classes`), (`req:server:durable-data-in-declared-directory`) and (`rule:server:host-is-restore-source`). Size mirrored boot for retained and staged deployments. Keep bulk output on working filesystems. Leave maintenance and rollback room after metadata, growth and copy expansion. Rehearse mount, quota and namespace failures before replacing an image-backed temporary pool with a direct allocation.
+Follow (`rule:server:persistent-node-storage-classes`), (`req:server:durable-data-in-declared-directory`), (`rule:server:filesystem-quota-accounting`) and (`rule:server:host-is-restore-source`). Size mirrored boot for retained and staged deployments. Keep bulk output on working filesystems. Leave maintenance and rollback room after metadata, growth and copy expansion. Rehearse mount, quota and namespace failures before replacing an image-backed temporary pool with a direct allocation.
 
 For cooperative Btrfs homes, reserve snapshot and subvolume administration to root. Audit actual trees and budget for retained snapshots. A writer can escape home quotas through uncharged children or consume the reserve between audits. For foreign code or uncontrolled churn choose physically bounded filesystems. Bound every writable allocation separately. Check inode and block limits independently. A quota promises no free space.
 
@@ -64,7 +64,7 @@ Keep evidence for each case, including expected outcome, actual context, status,
 
 ## Proposed migration sequence · `sec:persistentstorage:migration`
 
-Use [Moving an occupied node](../moving-an-occupied-node.md) (`guide:nodemove:moving-an-occupied-node`) for either destination order. During the hold publish and read back the records (`alg:persistentstorage:allocation-record-publication`). Check anchors, labels, quotas and unit dependencies against the live inventory. Verify update staging capacity. Before normal entry, confirm that the failure matrix passed on disposable guest storage. Record which enabled services restarted and which transient work needs resumption. An old disk awaiting erasure cannot serve as the independent backup (`verif:coreos:durable-restore`).
+Use [Moving an occupied node](../moving-an-occupied-node.md) (`guide:nodemove:moving-an-occupied-node`) for either destination order. During the hold publish and read back the records (`alg:persistentstorage:allocation-record-publication`). Check anchors, labels, accounting coverage, selected limits and unit dependencies against the live inventory. Verify update staging capacity. Before normal entry, confirm that the failure matrix passed on disposable guest storage. Record which enabled services restarted and which transient work needs resumption. An old disk awaiting erasure cannot serve as the independent backup (`verif:coreos:durable-restore`).
 
 ## Adoption boundary · `sec:persistentstorage:adoption`
 
