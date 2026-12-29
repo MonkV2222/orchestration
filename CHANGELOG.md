@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Before [moving an occupied node](docs/moving-an-occupied-node.md), reconcile accounts with the sealed inventory and confirm rescue attendance. Measure independent transfers and comparisons together to estimate the window.
 - The [move rehearsal](docs/moving-an-occupied-node.md#test-before-setting-a-date--secnodemoverehearse) pairs controls with recorded outcomes. Use the [CoreOS partition checks](docs/coreos/frictions.md) to resolve conflicting disk and kernel readings.
-- [Moving an occupied node](docs/moving-an-occupied-node.md) traces ordinary restarts and interrupted boot changes. Read back the surviving boot path before erasure and test it where firmware permits. Test outside routes under timed undo and track outstanding holder logins.
+- [Moving an occupied node](docs/moving-an-occupied-node.md) traces ordinary restarts and interrupted boot changes. Read back the surviving boot path before erasure and test it where firmware permits. Test outside routes under timed undo. Whether an account may open before its holder answers depends on whether a return is still possible. Track outstanding holder logins.
 - [Root-full server setup](docs/root-full-server-setup.md) shows how to reserve recovery and growth space before sizing working pools. Check degraded access, temporary storage and actual filesystem charges before opening accounts.
 - Compatibility: no rule or label changes. Reinstall the documents to refresh both server guides and the CoreOS friction list. If you are preparing a move, compare your runbook with the changed guide.
 
