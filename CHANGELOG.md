@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The installed documents lacked the pages for both specification parts on mail. The [specification reading order](docs/spec/assembly.md) linked to one of them and omitted the other. The installed [examples](docs/examples/README.md) lacked the directory pages for infrastructure, pack records, permissions, plans and rulebooks. To get all seven pages, reinstall the generic documents from a clean checkout of the verified release tag containing this fix (`rule:deployment:generic-install-from-verified-tag`).
+
 ### Changed
 
 - The [backlog](docs/backlog.md) now distinguishes preparation for native Meson installation from the release checks it still needs. It also tracks missing installed pages, restart checks and the scope of a worker’s authorization on resume. Compatibility: no installation or dispatch procedure changes with these entries.

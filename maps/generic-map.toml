@@ -50,6 +50,18 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
+source = "docs/spec/mail.md"
+destination = "spec/mail.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/spec/node-mail.md"
+destination = "spec/node-mail.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
 source = "docs/spec/server.md"
 destination = "spec/server.md"
 mode = "0644"
@@ -140,6 +152,12 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
+source = "docs/examples/infra/README.md"
+destination = "examples/infra/README.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
 source = "docs/examples/infra/root-bootstrap/README.md"
 destination = "examples/infra/root-bootstrap/README.md"
 mode = "0644"
@@ -194,6 +212,12 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
+source = "docs/examples/pack/README.md"
+destination = "examples/pack/README.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
 source = "docs/examples/pack/pack-0.1.0-provenance.toml"
 destination = "examples/pack/pack-0.1.0-provenance.toml"
 mode = "0644"
@@ -202,6 +226,12 @@ mode = "0644"
 kind = "copy"
 source = "docs/examples/pack/pack-0.1.0.md"
 destination = "examples/pack/pack-0.1.0.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/permissions/README.md"
+destination = "examples/permissions/README.md"
 mode = "0644"
 
 [[targets]]
@@ -236,8 +266,20 @@ mode = "0644"
 
 [[targets]]
 kind = "copy"
+source = "docs/examples/plans/README.md"
+destination = "examples/plans/README.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
 source = "docs/examples/plans/backlog.md"
 destination = "examples/plans/backlog.md"
+mode = "0644"
+
+[[targets]]
+kind = "copy"
+source = "docs/examples/rulebooks/README.md"
+destination = "examples/rulebooks/README.md"
 mode = "0644"
 
 [[targets]]
