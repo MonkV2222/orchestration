@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Correct the documented runs root. The person registers it for the loop and the launch passes its absolute path in `LANE_RUNS_ROOT` (`rule:oper:loop-owner-inputs`). Compatibility: a launch relying on the former documented default must supply the registered root. Existing runs stay in place.
 - Before [moving an occupied node](docs/moving-an-occupied-node.md), reconcile accounts with the sealed inventory and confirm rescue attendance. Time one verified copy to estimate the window. You can also measure transfers together to see whether they can overlap.
 - The [move rehearsal](docs/moving-an-occupied-node.md#test-before-setting-a-date--secnodemoverehearse) pairs controls with recorded outcomes. Use the [CoreOS partition checks](docs/coreos/frictions.md) to resolve conflicting disk and kernel readings.
 - [Moving an occupied node](docs/moving-an-occupied-node.md) traces ordinary restarts and interrupted boot changes. Read back the surviving boot path before erasure and test it where firmware permits. Test outside routes under timed undo. Whether an account may open before its holder answers depends on whether a return is still possible. Track outstanding holder logins.
