@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The [backlog](docs/backlog.md) now distinguishes preparation for native Meson installation from the release checks it still needs. It also tracks missing installed pages, restart checks and the scope of a worker’s authorization on resume. Compatibility: no installation or dispatch procedure changes with these entries.
 - The [specification reading order](docs/spec/assembly.md) now lists the missing part on mail among compute-node accounts. The [infrastructure index](docs/examples/infra/README.md) now lists the second SSH service example it omitted. Two [example pages](docs/examples/README.md) linked to guides that readers of separate copies could not reach. Both pages now tell readers to look in the generic repository. Compatibility: no installation changes are needed.
 - Removed a resolved backlog item about sandbox validation. Launch and recovery already apply sandbox checks where applicable (`def:lanes:sandbox-modes`), (`proto:lanes:fresh-launch`), (`proto:lanes:read-back-resume`). No change to worker settings is needed.
 - Closed the move guidance items covering ordinary restarts and rescue (`sec:nodemove:route`), rehearsal evidence, inventory seals and attendance (`sec:nodemove:rehearse`). Whether the rescue test may ever depend on the circumstances stays open.
