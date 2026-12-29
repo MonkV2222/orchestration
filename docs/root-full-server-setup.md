@@ -14,6 +14,8 @@ Create a private registry row before installation. Record the owner, root-full c
 
 Prove provider rescue independently before relying on a reboot (`proto:coreos:rescue`). Verify the rescue host key separately. Renew one-boot activation for each rescue boot. If SSH fails, try the confined administrator at the console. If elevation fails, use rescue to inspect the installed system or a bounded replica. Restore reviewed configuration explicitly because switching deployments preserves `/etc` and `/var`. Keep a known-good deployment pinned through the observation window.
 
+Record which disks, drivers and tools rescue needs to find the root and assemble each array. Test recovery access with either mirror member missing and with working storage absent. Linux md RAID1 can start degraded automatically. A two-device btrfs RAID1 normally needs an explicit degraded mount. Check the chosen kernels and boot policy before relying on either behaviour. On an occupied machine follow [Moving an occupied node](moving-an-occupied-node.md) before changing boot selection.
+
 For replacement, repeat this guide on an empty machine. Rebuild hubs from reviewed host objects. Treat carried durable contents and node-only references as server data (`rule:server:host-is-restore-source`). Other material to retain returns through quarantine and review. Report bootstrap and durable recovery separately.
 
 ## Storage layout and retention · `sec:rootserver:storage-layout`
@@ -27,19 +29,28 @@ single-copy working pool -> remaining home, caches, targets and temporary data
 off-node copy -> data whose loss with the whole node is unacceptable
 ```
 
+Before committing space, record the source of each decision below. Stop if an applicable input is missing.
+
+1. Draw the recovery and durable mirrors first. Reserve compatible free extents on both drives for additions, adjacent where a partition must grow in place. Weigh unused space against the cost of moving data offline.
+2. Allow for retained deployments, staging and rollback together. Check formatted capacity and inode counts at peak demand, including temporary copies. Size working pools last. XFS has no general in-place shrink operation. Verify growth and shrink support on your versions.
+3. Consider enabling accounting at creation to avoid a later conversion. For each filesystem record the facility, when it takes effect, who or what incurs a charge, any limits and how to check them. Explain exceptions, including a choice of no accounting on a firmware volume. Check ext4 creation features, XFS mount options or btrfs subvolume coverage and rescan completion as applicable. Review the storage proposal below for ways writes can escape quotas.
+4. Whenever capacity changes, recalculate total exposure at declared limits, expected growth and warning thresholds. Explain any oversubscription and exercise the warnings before use.
+
 Reserve the durable directory for all and only irreplaceable account data (`req:server:durable-data-in-declared-directory`). Classify mixed container stores before separating layers from volumes. Preserve ownership and filesystem relationships.
 
 Size the boot filesystems for the selected retained deployments and update staging as well as the first installation. Size durable and working pools from measured contents, growth, metadata and migration overhead; quota limits are not reservations of free capacity. Because a quota can charge the full size of a shared extent to each file that references it, size the account’s limit from charged bytes, plan pool space from bytes physically written and keep the warm source and its shared copies on one filesystem. Declare each compute account's durable path, its backup selection and who can request deletion. Operations carries durable contents across replacement or relayout and does not reset them as an incidental account repair. Keep any off-node copy and its recovery credentials independently reachable. A synchronized mirror handles a member failure; it is not a backup against deletion, administrative compromise or loss of the entire node.
 
 Bring the declared durable mount into place before enabling account entry or autostart. Check the actual filesystem and source root, not merely that the pathname exists: an unmounted directory can silently accept writes on working storage. Retain recovery administration when a working device is absent. Every account with a declared durable directory is covered by (`inv:server:storage-admission-coverage`); (`inv:server:recorded-storage-admission`) states its mounted-identity and entry-path obligations. A complete enforcement mechanism across SSH, user managers and system units is not supplied or shown installed by this guide; do not claim that a session-only check covers every writer.
 
-Use the [storage proposal](proposals/persistent-node-storage.md) for design options and missing failure evidence (`sec:persistentstorage:failure-rehearsal`). The [CoreOS example](coreos/README.md) illustrates a single disk. Supply the persistent layout separately. Run the persistent storage probe at the end of (`sec:rootserver:account-temporary-storage`).
+Use the [storage proposal](proposals/persistent-node-storage.md) for design options and missing failure evidence (`sec:persistentstorage:failure-rehearsal`). The [CoreOS example](coreos/README.md) illustrates a single disk. Reuse its applicable boot and rescue techniques. Supply independent boot paths, distinct discovery identities, degraded recovery and synchronization checks for the persistent layout. Run the persistent storage probe at the end of (`sec:rootserver:account-temporary-storage`).
 
 ## Platform baseline · `sec:rootserver:platform-baseline`
 
 Select the latest Fedora CoreOS stable stream release for this installation (`guide:coreos:bare-metal-server-guides`). Record the release and image identity. Keep reviewed Butane, generated Ignition identity and versioned increments on the workstation. Set the Zincati window. Prepare the account and access declarations below before first boot. See [security posture](security-posture.md) and [deployment topology](spec/deployment.md).
 
 Provide disk space for `/var`, homes, workspaces, caches and targets. Reserve memory-backed temporary storage for small bounded control files. Use private disk-backed `TMPDIR` for builds, downloads, links, tests and bulk transfers.
+
+For a persistent mirror return to (`sec:rootserver:storage-layout`) before writing. Running the single-disk example installer on each drive in turn would erase both without building the mirror.
 
 The installer erases the selected disk (`warn:coreos:destructive-install`). Verify its identity before writing. Follow the [boot guide](coreos/boot.md) through rehearsal, installation and the first boot (`alg:coreos:reboot-rehearsal`). Check first-boot acceptance (`verif:coreos:boot-acceptance`).
 
@@ -126,6 +137,8 @@ Use consenting test accounts with harmless marker strings. From the peer account
 Read the domains actually used for login, user managers, containers and helper execution, together with the permissive-type list and AVC records. Global ``Enforcing`` is necessary but does not prove that the working path is enforced. Diagnose the source domain, target type, object class and denied permission before changing policy; never treat every denial as a reason to add an allow rule. Distinguish an expected negative probe from a broken required operation (`alg:coreos:user-unit-labels`).
 
 ## Account temporary storage · `sec:rootserver:account-temporary-storage`
+
+Reserve shared temporary space for small bounded control files whatever its backing (`rule:server:disk-backed-workspace`). Count memory-backed ceilings against recovery headroom (`sec:rootserver:mechanical-services`). Test fallback and cleanup under the account mapping below.
 
 Keep bulk work on the account's private disk-backed ``TMPDIR`` and also bound programs that ignore it and use literal ``/tmp``. A demonstrated arrangement uses a fixed-capacity disk-backed XFS filesystem with project quotas, one root-owned sticky directory per account, and a PAM namespace mapping that presents that directory as ``/tmp``. This is separate from the proposed durable-storage admission mechanism. The pool bounds aggregate consumption; each project bounds bytes and inodes, not a reservation of that capacity.
 
@@ -363,6 +376,8 @@ A resident steward remains [a proposal](proposals/resident-steward.md). No stewa
 
 After installation and each replay, run the section probes in order. Stop on the first mismatch.
 
+Before general access and after each replay, run the persistent storage probe in (`sec:rootserver:account-temporary-storage`). Compare each filesystem with its accounting declaration, including deliberate omissions. Use disposable writes to check attribution and test enforcement separately. Reconcile all covered identities and routes under (`inv:server:recorded-storage-admission`). Stop on disagreement or a missing applicable result.
+
 1. **Staff confinement.** `ssh -F CLIENT_HOME/ssh_config STAFF_ALIAS 'id -Z'` reports `staff_t`, and the account is absent from wheel. Any unconfined login fails acceptance.
 
 2. Verify fresh administrator elevation and console confinement. Test provider rescue separately.
@@ -397,6 +412,10 @@ Repeat bootstrap in dry-run mode. Expect no duplicate account, key, hub, route, 
 |--------|-------------------|---------------------|
 |Fresh key login and explicit administrative transition|The tested admission and domain transition|Independent rescue and all other account/listener combinations|
 |Mounted identities and private directory probes|The observed placement and ownership|Missing-device admission, quota exhaustion and data restoration|
+|Observed charges or verified absence of accounting|Agreement with the declaration|Enforcement of limits|
+|Disposable byte and inode exhaustion|Enforcement of the tested limits|Pool headroom|
+|Mirror member loss|The exercised degraded recovery route|Whole-node loss|
+|Independent application restore|Usability of the restored selection|Other data and later changes|
 |Effective cgroup settings|The configured hierarchy and bounds|Exhaustion outcomes and continued recovery access under pressure|
 |Rootless and selected privileged-container tests|The exercised execution path|Every other label, device grant and payload identity|
 |Complete output with successful status|The observed command result|An empty output path or unobserved background completion|

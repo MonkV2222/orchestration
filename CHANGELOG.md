@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- [Root-full server setup](docs/root-full-server-setup.md) shows how to reserve recovery and growth space before sizing working pools. Check degraded access, temporary storage and actual filesystem charges before opening accounts.
+
 ## [0.11.2] - 2026-12-27
 
 ### Changed
