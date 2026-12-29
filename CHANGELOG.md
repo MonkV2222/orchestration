@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- The [move guide](docs/moving-an-occupied-node.md) in v0.11.0 through v0.11.2 allowed a silent holder’s files to be saved elsewhere even when services needed them at their usual paths. If you prepared a move from that guide, revise the copy plan to keep every silent holder’s home at its usual path. If you already moved, check each account whose home you put in a store. Look for services that stopped during the move and follow the guide’s instructions for putting the home back (`sec:nodemove:copy`). Before closing entry, save the firewall rules and plan how holders will retrieve stored files. Check the rules again before opening. Verify who is watching each service when it starts. Check what you promised each recipient and tell everyone you notified how the move turned out.
+
 - The installed documents lacked the pages for both specification parts on mail. The [specification reading order](docs/spec/assembly.md) linked to one of them and omitted the other. The installed [examples](docs/examples/README.md) lacked the directory pages for infrastructure, pack records, permissions, plans and rulebooks. To get all seven pages, reinstall the generic documents from a clean checkout of the verified release tag containing this fix (`rule:deployment:generic-install-from-verified-tag`).
 
 ### Changed
