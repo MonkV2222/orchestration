@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The [move rehearsal](docs/moving-an-occupied-node.md#test-before-setting-a-date--secnodemoverehearse) pairs controls with recorded outcomes. Use the [CoreOS partition checks](docs/coreos/frictions.md) to resolve conflicting disk and kernel readings.
 - [Moving an occupied node](docs/moving-an-occupied-node.md) traces ordinary restarts and interrupted boot changes. Prove the surviving boot path before erasure and test outside logins under timed undo.
 - [Root-full server setup](docs/root-full-server-setup.md) shows how to reserve recovery and growth space before sizing working pools. Check degraded access, temporary storage and actual filesystem charges before opening accounts.
+- Compatibility: no rule or label changes. Reinstall the documents to refresh both server guides and the CoreOS friction list. If you are preparing a move, compare your runbook with the changed guide.
 
 ## [0.11.2] - 2026-12-27
 
