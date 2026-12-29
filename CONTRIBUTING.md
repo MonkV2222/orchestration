@@ -52,6 +52,8 @@ Headings and named environments mint labels of their declared kind; each label h
 
 Declare every new tracked file in the appropriate inventory reached from ``meson.build``, give it an owner partition in ``.linter/owners.toml`` and classify it in ``public-set.toml``. A new root guide belongs in the root inventory, prose checks and export inputs, not just in a directory. Add a route from an existing reader-facing document. The fictional examples are a separate nested owner: their declarations and instance contract must remain consistent.
 
+When you add, retitle, relabel or remove a labelled head in an authored specification part, add, update or remove its row in the [specification outline](docs/spec/assembly.md) in the same commit (`conv:assembly:displayed-outline`).
+
 Edit authored specification parts under ``docs/spec`` and regenerate the committed publication ``docs/spec.md`` with the linter's assembly command; never hand-edit the generated copy. Keep source declarations, owner partitions, import snapshots, projections and generated publications consistent in the same commit. A change to the imported tools corpus follows its published export rather than inventing a label absent from that export.
 
 The label form here is ``kind:area:slug``: kind names the statement's form, area its subject and slug its identity; the mint and citation notation is (`ntn:environment:labels`). An Invariant-kind statement uses kind ``inv``. A citation uses parentheses around a single-backtick label, or around the bracketed imported owner and label; a double-backtick mention names text without asserting a citation.

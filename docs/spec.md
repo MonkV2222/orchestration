@@ -2564,7 +2564,7 @@ This division specifies the participating corpus and the owner-aware reference g
 
 **Rule (Displayed material does not participate)** · `rule:conformance:displayed-material-does-not-participate`
 
-An occurrence inside a fenced block or a doubled-delimiter displayed span mints nothing, cites nothing, creates no import, and is excluded from head and resolution judgments. Participating single-delimiter spans retain their mint or citation meaning. Outline records therefore remain inert under (`conv:assembly:displayed-outline`), and examples may exhibit a label without creating evidence for or against it.
+An occurrence inside a fenced block or a doubled-delimiter displayed span mints nothing, cites nothing, creates no import, and is excluded from head and resolution judgments. Participating single-delimiter spans retain their mint or citation meaning. Outline labels and paths therefore remain inert under (`conv:assembly:displayed-outline`), and examples may exhibit a label without creating evidence for or against it.
 
 **Requirement (Head validation)** · `req:conformance:head-validation`
 
