@@ -8,19 +8,19 @@ This backlog holds the open work that a change to this repository discharges: th
 
 **Register (Priorities)** · `reg:genericbacklog:priorities`
 
-Start with release evidence and recovery because a missed change or an unbootable system can outlast the work that caused it. Clarify worker authority before expanding access. Make the installed documents reachable before relying on them for first use. Review policy comes next because it affects work across repositories. Mail and signing each have conversion risks. Vocabulary changes can wait for agreement among importers. These last four groups can proceed independently. Pass over held or blocked work when selecting a slice (`def:dispatch:priorities-register`).
+Start with release evidence and recovery because a missed change or an unbootable system can outlast the work that caused it. Clarify worker authority before expanding access. Make the installed documents reachable before relying on them for first use. Review policy comes next because it affects work across repositories. Mail and signing each have conversion risks. Vocabulary changes can wait for agreement among importers. The release check draws on signing work. The first walkthrough needs the example install, mail activation instructions and a supported worker launch. Other review and vocabulary questions can proceed independently. Pass over held or blocked work when selecting a slice (`def:dispatch:priorities-register`).
 
 A slice here groups related items for reading, and a worker can draw on several groups to propose the twenty to thirty rows in (`proto:dispatch:slice-dispatch`). For every slice read the relevant item evidence and follow (`sec:contributing:verification`) at each candidate tip. The table adds focused checks and identifies work that spans lanes. Other items fit one lane apiece.
 
 |order|slice|rows|items, in order|depends on, and rows larger than one lane|held|
 |-----|-----|----|---------------|-----------------------------------------|----|
-|1|Release evidence and safe moves|7|(`prob:docs:release-compares-invariant-text`), (`prob:servers:restart-and-rescue`), (`prob:servers:rehearsal-evidence`), (`prob:servers:seal-and-attendance`), (`prob:docs:the-timing-evidence-rule-takes-the-controlled-clock-reading`), (`prob:build:render-test-checks-survive-optimised-python`), (`prob:docs:a-landing-that-changes-a-rule-of-the-specification-carries-its-changelog-line`)|Read the release algorithm and both node guides. All three server items await the accepted account of a real move. Compare trial claims with surviving evidence before revising rescue advice. The seal follows the rehearsal. Test the render checks under ordinary and optimised Python. The timing rule informs both rehearsal and tests.|none|
+|1|Release evidence and safe moves|11|(`prob:build:a-release-names-the-tools-it-was-checked-with`), (`prob:build:checkout-line-endings`), (`prob:servers:first-installation-rescue`), (`prob:servers:compare-rendered-and-running-systems`), (`prob:docs:release-compares-invariant-text`), (`prob:servers:restart-and-rescue`), (`prob:servers:rehearsal-evidence`), (`prob:servers:seal-and-attendance`), (`prob:docs:the-timing-evidence-rule-takes-the-controlled-clock-reading`), (`prob:build:render-test-checks-survive-optimised-python`), (`prob:docs:a-landing-that-changes-a-rule-of-the-specification-carries-its-changelog-line`)|Compare release inputs on fresh checkouts. Check first-install rescue independently of a move and rehearse a rendered update before replay. Read the release algorithm and both node guides. The restart, rehearsal and seal items await the accepted account of a real move. Compare trial claims with surviving evidence before revising rescue advice. The seal follows the rehearsal. Test the render checks under ordinary and optimised Python. The timing rule informs both rehearsal and tests.|none|
 |2|Worker authority and recovery|9|(`open:dispatch:host-launch-before-arrival`), (`prob:dispatch:read-back-gate-followups`), (`prob:docs:worker-session-and-arrival-text-followups`), (`prob:docs:the-environment-rulebook-says-who-receives-it`), (`prob:dispatch:lifecycle-monitor-states-match-installed-observations`), (`prob:docs:the-example-door-rubric-asks-only-for-what-the-record-shows-and-states-each-mode`), (`open:dispatch:whether-a-loops-acceptance-of-a-proposal-refuses-an-item-already-held`), (`open:dispatch:slice-size-and-allocation`), (`prob:docs:the-dispatch-rules-definition-of-an-invariant-follows-the-charters`)|Read dispatch, lanes, mail birth and the door example together. Settle the host boundary before rewriting arrival instructions. Compare launch, interruption and recovery under each activation state. Confirm driver behavior before changing termination language. Allocation checks inform slice design.|none|
-|3|Find every installed page|4|(`prob:build:installed-label-destinations`), (`prob:build:generic-install-map-carries-the-mail-part`), (`prob:build:generic-documentation-installs-under-the-package-doc-root`), (`prob:build:generic-documents-install-natively`)|Read the map, roadmap and deployment rules. Trace installed citations before choosing an installer. The mail part can be repaired independently. The last two items resume when the repository’s whole-tree check accepts a native install by comparing two staged installs and the tools index writer and provenance contract are ready (``prob:build:installer-tree-targets-and-index-writer``). Check the resulting reader paths. Larger than one lane (`prob:build:generic-documents-install-natively`).|none|
-|4|Shared accounts and first use|7|(`open:docs:shared-sign-in-and-protected-folders`), (`prob:docs:retire-first-loop-credential-rollback-exception`), (`open:servers:compute-account-process-visibility`), (`prob:docs:first-estate-setup-and-shared-account`), (`prob:docs:the-face-rule-places-a-loops-own-scripts-and-states-each-reason-once`), (`open:docs:rulebook-render-headroom-budget-or-raised-bound`), (`prob:docs:rulebook-mail-definition-scoped-to-a-host`)|Read credential custody, server isolation, the setup guide and the rulebook. The first item awaits the tools release of shared sign-in behavior and the second awaits installation of private rollback. Verify isolation before recommending shared use. Larger than one lane (`prob:docs:first-estate-setup-and-shared-account`) and (`open:servers:compute-account-process-visibility`). Measure a real overlay before editing the mail definition.|none|
+|3|Find every installed page|6|(`prob:estate:pointers-follow-records-that-moved`), (`prob:build:the-instance-template-installs`), (`prob:build:installed-label-destinations`), (`prob:build:generic-install-map-carries-the-mail-part`), (`prob:build:generic-documentation-installs-under-the-package-doc-root`), (`prob:build:generic-documents-install-natively`)|Follow the example references before testing the instance install and hook lookup. Read the map, roadmap and deployment rules. Trace installed citations before choosing an installer. The mail part can be repaired independently. The last two items resume when the repository’s whole-tree check accepts a native install by comparing two staged installs and the tools index writer and provenance contract are ready (see the related documentation index work in the tools backlog, ``prob:build:tools-documentation-installs-under-the-package-doc-root``). Check the resulting reader paths. Larger than one lane (`prob:build:generic-documents-install-natively`).|none|
+|4|Shared accounts and first use|18|(`prob:docs:the-front-page-routes-each-reader`), (`prob:docs:terms-are-defined-before-first-use`), (`open:docs:shared-sign-in-and-protected-folders`), (`prob:docs:retire-first-loop-credential-rollback-exception`), (`open:servers:compute-account-process-visibility`), (`open:estate:one-instance-for-an-estate-or-for-each-loop`), (`open:estate:where-an-archive-passphrase-record-lives`), (`prob:estate:the-instance-contract-lists-runbook-charter-layout-and-roster`), (`prob:docs:a-sessions-sign-in-is-distinct-from-its-workers`), (`open:servers:whether-one-loop-needs-a-shared-instance`), (`open:servers:who-owns-a-nodes-git-hub`), (`prob:servers:the-example-registry-shows-a-filled-record`), (`prob:docs:first-estate-setup-and-shared-account`), (`prob:docs:second-loop-in-a-shared-account`), (`prob:docs:a-first-day-acceptance-list`), (`prob:docs:the-face-rule-places-a-loops-own-scripts-and-states-each-reason-once`), (`open:docs:rulebook-render-headroom-budget-or-raised-bound`), (`prob:docs:rulebook-mail-definition-scoped-to-a-host`)|Start with the two indexes and instance contract. Resolve custody before illustrating sign-in and hub ownership before filling the registry. Check the walkthrough with one loop and then two. Read credential custody, server isolation, the setup guide and the rulebook. The shared sign-in question awaits the tools release of shared sign-in behavior and the rollback item awaits installation of private rollback. Verify isolation before recommending shared use. Larger than one lane (`prob:docs:first-estate-setup-and-shared-account`) and (`open:servers:compute-account-process-visibility`). Measure a real overlay before editing the mail definition.|none|
 |5|Review decisions|9|(`prob:dispatch:a-bar-on-a-tree-with-held-switches-is-run-again-on-the-landed-tree`), (`prob:dispatch:role-roster-impairment-names-independent-reader`), (`open:dispatch:which-review-guarantees-belong-in-generic-rules`), (`open:dispatch:reviewer-test-before-author-tip-gate`), (`open:dispatch:reviewer-network-and-capture-boundary`), (`prob:dispatch:review-protocol-heading-names-both-forms`), (`open:docs:what-bounds-the-growth-of-evidence-in-the-orchestrators-rules`), (`open:docs:principles-and-existing-statements`), (`open:docs:standing-rules-name-their-purpose`)|Read the role roster, review grants and testing principle. Compare both review forms on a changed tree. Decide independence before widening review access. Coordinate the heading with snapshot refresh.|none|
-|6|Mail transitions|5|(`prob:mail:host-mail-build-and-conversion`), (`open:mail:pending-restoration-after-sender-deregistration`), (`open:mail:node-service-private-home-traversal`), (`open:mail:worker-workspace-and-mailbox-concept`), (`open:mail:service-work-follows-change-or-population`)|Read both mail specifications and the worker mailbox proposal. Trace old transactions through conversion and check repeated provisioning. Resolve outstanding restorations before switching. Larger than one lane (`open:mail:worker-workspace-and-mailbox-concept`) and (`prob:mail:host-mail-build-and-conversion`).|none|
-|7|Signing and publication|7|(`prob:docs:lane-key-custody-states-arrival-condition`), (`open:docs:signed-letter-activation-questions`), (`prob:docs:the-signing-guide-names-its-letters-and-keeps-a-deep-keyrings-sockets-short`), (`open:docs:public-signing-key-conformance-check`), (`prob:docs:subkey-migration-pipe-and-receiving-home`), (`open:docs:refreshed-public-key-forge-registration-route`), (`open:docs:published-package-signing-and-derivation`)|Read the signing guide, signed-letter proposal and package invariant. Check the two activation orders before changing enrollment. Verify forge behavior before prescribing replacement. Larger than one lane (`open:docs:signed-letter-activation-questions`) and (`open:docs:published-package-signing-and-derivation`).|none|
+|6|Mail transitions|6|(`prob:docs:one-table-of-activation-conditions`), (`prob:mail:host-mail-build-and-conversion`), (`open:mail:pending-restoration-after-sender-deregistration`), (`open:mail:node-service-private-home-traversal`), (`open:mail:worker-workspace-and-mailbox-concept`), (`open:mail:service-work-follows-change-or-population`)|Compare both signing orders before drafting the activation table. Check first start separately from migration. Read both mail specifications and the worker mailbox proposal. Trace old transactions through conversion and check repeated provisioning. Resolve outstanding restorations before switching. Larger than one lane (`open:mail:worker-workspace-and-mailbox-concept`).|none|
+|7|Signing and publication|8|(`prob:docs:a-reader-can-verify-the-publishing-key`), (`prob:docs:lane-key-custody-states-arrival-condition`), (`open:docs:signed-letter-activation-questions`), (`prob:docs:the-signing-guide-names-its-letters-and-keeps-a-deep-keyrings-sockets-short`), (`open:docs:public-signing-key-conformance-check`), (`prob:docs:subkey-migration-pipe-and-receiving-home`), (`open:docs:refreshed-public-key-forge-registration-route`), (`open:docs:published-package-signing-and-derivation`)|Establish publisher trust before checking a release. Read the signing guide, signed-letter proposal and package invariant. Check the two activation orders before changing enrollment. Verify forge behavior before prescribing replacement. Larger than one lane (`open:docs:signed-letter-activation-questions`) and (`open:docs:published-package-signing-and-derivation`).|none|
 |8|Proposal and registry vocabulary|2|(`open:docs:proposal-candidate-labels-after-adoption`), (`open:docs:other-language-words-for-existing-kinds`)|Compare candidate links with adopted sources and the kind registry with an importing corpus. Confirm import behavior before changing shared vocabulary.|none|
 
 ## Charter · `sec:genericbacklog:charter`
@@ -89,15 +89,43 @@ Earlier status: OPEN — (2026-11-27, concept proposal under reading, not adopte
 
 Earlier status: OPEN — (2026-11-28, engineering choice) A pending restoration whose sender endpoint has also been deregistered never ends under the current mail text, retaining payload and capacity. Engineering chooses an end state within the two adopted outcomes; this item adds neither a third outcome nor an automatic deletion.
 
-**Problem (Build and convert host mail after the shared node sender)** · `prob:mail:host-mail-build-and-conversion`
+**Problem (Which host mail contract applies at first start and conversion?)** · `prob:mail:host-mail-build-and-conversion`
 
-**OPEN.** (2026-11-30, host mail contract adopted) The host contract is adopted in (`spec:mail:superloop-mail-system`), with the accepted losses labelled there; no replacement host service or conversion is implemented by that adoption. The build follows the node sender and shares its ten sending steps rather than duplicating them. Implement the bounded host entry, protected own-loop receipts and local checks, provisioning and launch support, then the one coordinated conversion (`req:mail:service-and-unit`), (`req:mail:records-recovery-retention`), (`req:mail:box-mount`), (`req:mail:round-transport`), (`req:mail:migration-command`). Verify the final executable’s complete view and filter and the required storage orders before enabling it. Unresolved old transactions block conversion; no compatibility reader or mixed producer is introduced. Keep the build and conversion here until a tools item explicitly takes them. Identify the earlier transport provisions by label for readers planning the switch.
+**OPEN.** The transition in (`spec:mail:superloop-mail-system`) identifies earlier provisions by file. Name their labels and show which instructions govern pending transactions until conversion (`proto:mail:migration`). On an empty host there is no previous service to drain. Explain what establishes first activation, including the storage decision, provisioning and evidence of a working exchange.
 
-(2026-11-30, design and evidence still owed) The host contract’s transition clause identifies its earlier transport-dependent provisions by file rather than by their labels, leaving a dependent reader to decide which old provision governs until conversion. The design’s view, filter and restart specifics and their evidence belong in the tools design record for the host build (``open:mail:host-mail-sequence-and-service-view`` in the tools backlog), not in the adopted contract.
+The tools backlog assigns the service and coordinated switch to ``prob:mail:host-service-and-coordinated-migration``. Check the contract against both an empty host and a conversion blocked by an unresolved transaction. Service design and restart evidence belong with ``open:mail:host-mail-sequence-and-service-view`` in that backlog.
 
 ### The division of documents · `sec:genericbacklog:open-estate`
 
+**Problem (Follow the example’s references to their sources)** · `prob:estate:pointers-follow-records-that-moved`
+
+**OPEN.** The overlay in ``docs/examples/rulebooks/orchestration.md`` sends readers to architecture documents under the tools share. The instance contract attributes its rows to a numbered tools record without a public route. Trace both from a clean release. Replace unreachable references with published sources or include the needed explanation here.
+
+**Problem (Show how to supply the missing instance documents)** · `prob:estate:the-instance-contract-lists-runbook-charter-layout-and-roster`
+
+**OPEN.** The example overlay expects a runbook with a worker roster and a separate charter. ``docs/examples/instance-contract.toml`` gives no corresponding rows. Show how to supply the runbook, charter, host layout and roster, with a short example and purpose for each. Include how to resolve a model for the first assignment. Check the example census and distinguish separate files from sections of a shared document.
+
+**Open Question (One instance for the estate or one per loop?)** · `open:estate:one-instance-for-an-estate-or-for-each-loop`
+
+**OPEN.** The example identifies one loop (in ``docs/examples/README.md``). When a second loop joins, who maintains the instance and which records does the new loop supply? Compare a shared instance with separate copies by following a change to the roster and a change to a single loop’s signing record.
+
+**Open Question (Where can an archive passphrase record travel?)** · `open:estate:where-an-archive-passphrase-record-lives`
+
+**OPEN.** The optional path in ``docs/examples/instance-contract.toml`` sits at the instance root and has no template. Which checkouts, exports and build inputs could carry it? Compare a separate private record with a reference in the instance. Show how to check the contract without exposing the secret to a build or a reader.
+
 ### The Meson layer · `sec:genericbacklog:open-build`
+
+**Problem (Install the example instance)** · `prob:build:the-instance-template-installs`
+
+**OPEN.** The root template suite stages four maps twice, but ``docs/examples/meson.build`` has no install targets. The example ``tools-map.toml`` puts the rendered book in a tools directory while the Claude hook looks in the instance share by default. Give the example working targets and introduce the maps in ``docs/examples/rulebooks/README.md``. Stage the instance itself twice and check the result with the hook’s default lookup. Repeat the render check with a real overlay before relying on its size.
+
+**Problem (Identify the tools used to check a release)** · `prob:build:a-release-names-the-tools-it-was-checked-with`
+
+**OPEN.** ``meson.build`` locates the installer and linter by name. Publish their tested versions with each release. Establish which features the install needs and show an actionable refusal naming the missing capability and required version for an older installer. Try both a working set and one missing that feature.
+
+**Problem (Check out text with consistent line endings)** · `prob:build:checkout-line-endings`
+
+**OPEN.** The root has no ``.gitattributes``. Automatic conversion to CRLF can change the bytes a formatter or comparison sees on a clean checkout. Try ``* text=auto eol=lf`` and compare fresh checkouts with automatic conversion enabled and disabled. Check the root inventory and confirm binary files remain unchanged.
 
 **Problem (Follow exported labels to installed pages)** · `prob:build:installed-label-destinations`
 
@@ -138,6 +166,34 @@ Refresh both roots only at verified releases (`rule:deployment:generic-install-f
 ### Linter declarations · `sec:genericbacklog:open-linter`
 
 ### Documents · `sec:genericbacklog:open-docs`
+
+**Problem (Verify the first release signature)** · `prob:docs:a-reader-can-verify-the-publishing-key`
+
+**OPEN.** The release procedure (`alg:contributing:release`) compares a signing subkey with a registry entry. How does a new reader establish that entry? Give the publisher’s public identity, fingerprints, expiry and an independent route for comparison. Walk through a first tag check and a key change, including when to stop on a mismatch.
+
+**Problem (Which sign-in starts a session?)** · `prob:docs:a-sessions-sign-in-is-distinct-from-its-workers`
+
+**OPEN.** The owner’s login and fallback duties (`rule:oper:loop-owner-inputs`) leave a first reader to infer which sign-in starts each process. Show one supported launch from the registered directory, who signs in for the top-level session and when workers need their own provision. Check the example against (`rule:environment:private-credential-custody`) before suggesting where any credential lives.
+
+**Problem (Explain the vocabulary at first use)** · `prob:docs:terms-are-defined-before-first-use`
+
+**OPEN.** Introduce superloop, loop, estate, instance, operations profile, face, entry, lane and charter on the way into the guides. Distinguish an address for findings from the service that handles requests, the registered floor on its modes and the classifier that judges permissions. Link each use of “door” to the right explanation.
+
+**Problem (Give each reader a starting page)** · `prob:docs:the-front-page-routes-each-reader`
+
+**OPEN.** Connect ``README.md`` and ``docs/README.md`` so a visitor, installer, node operator and maintainer can each find the first relevant instruction. For each build example identify the audience, working directory and inputs. Try following the installation route without a maintainer’s private inputs.
+
+**Problem (Compare the three activation conditions)** · `prob:docs:one-table-of-activation-conditions`
+
+**OPEN.** Put host mail conversion (`proto:mail:migration`), worker arrival (`rule:lanes:worker-arrival-activation`) and signed letters (`inv:signing:lane-letters-signed-not-encrypted`) in one table. For each show the evidence of activation, the earlier instructions and what changes. Check both orders of arrival and signing and distinguish a mailbox from proof that letters are signed.
+
+**Problem (How to tell that first setup worked)** · `prob:docs:a-first-day-acceptance-list`
+
+**OPEN.** End the setup guide with observations a reader can repeat. Compare the declared roots with those in use, count one copy of the rulebook in the session and none in a worker, send and file a letter, verify the first signed commit and trace one authorized task to its result. Include the empty inbox, restart and recovery after a failed check. Mark any step that still needs outside provision or cannot yet be exercised.
+
+**Problem (A second loop in the same account)** · `prob:docs:second-loop-in-a-shared-account`
+
+**OPEN.** When loops share an account, which name and request address belong in the rendered book? Show how each session finds its own instructions, what happens when the global environment file already serves another user of the harness and which hooks need registering only once. Try both launch directories and check that neither face imports the book (`rule:architecture:audience-separation`).
 
 **Open Question (Shared sign-ins and protected folders)** · `open:docs:shared-sign-in-and-protected-folders`
 
@@ -189,7 +245,7 @@ Compare packaged files to a signed tag on a trusted host. Whether a manifest mat
 
 **Problem (The signing guide names its letters and keeps a deep keyring's sockets short)** · `prob:docs:the-signing-guide-names-its-letters-and-keeps-a-deep-keyrings-sockets-short`
 
-**OPEN.** The signing guide (`spec:signing:gpg-keys-and-commit-signing`) covers letters as well as commits. Reflect both in its title and explain the verifier home at first use. Check agent socket paths under a deep keyring directory and document a short runtime location for extra and browser sockets where needed. When the extra and browser socket names under a deep keyring exceed the 107-byte Unix socket path limit, the first import can fail. Document the remedy in (`alg:signing:establish-a-loop-signing-key`), placing those sockets under a short runtime directory through ``gpg-agent.conf``.
+**OPEN.** The signing guide (`spec:signing:gpg-keys-and-commit-signing`) covers letters as well as commits. At the start of the procedure, point to the tools’ ``superloop run-bridge gpg NAME`` and show how to check the selected keyring before generating a key. Name letters and commits in the title and explain the verifier home at first use. Check agent socket paths under a deep keyring directory and document a short runtime location for extra and browser sockets where needed. When the extra and browser socket names under a deep keyring exceed the 107-byte Unix socket path limit, the first import can fail. Document the remedy in (`alg:signing:establish-a-loop-signing-key`), placing those sockets under a short runtime directory through ``gpg-agent.conf``.
 
 At the procedure's step on revocation certificates (`alg:signing:establish-a-loop-signing-key`), gpg's menu numbers are not the reason codes written in the packet: the first menu entry is written as code 2 and the second as code 1, so that a check comparing the menu number with the packet's code refuses a correct certificate. The procedure's text gains that caution.
 
@@ -249,9 +305,13 @@ If the amended paragraph is touched again, plainer forms of "each named carry" a
 
 **OPEN.** A local extension to ``adr/011-environment-kinds.md`` reportedly caused an import refusal, “imported kind relation differs from this corpus”. Reproduce the refusal before relying on that report. Should the registry include words in other languages as additional rows for the same kinds?
 
-**Problem (The generic documents explain a first estate with several loops)** · `prob:docs:first-estate-setup-and-shared-account`
+**Problem (From an empty workstation to a first loop)** · `prob:docs:first-estate-setup-and-shared-account`
 
-**OPEN.** The server-facing setup, storage, account, networking and operating guidance is supplied by (`guide:rootserver:root-full-server-setup`). The guide distinguishes supplied documents from implementation work and unperformed acceptance. The broader single-account tools, rulebook, hooks and mail onboarding questions below remain open.
+**OPEN.** The server guide (`guide:rootserver:root-full-server-setup`) covers the compute side. Walk through one harness from a trusted host to a listening session. At each step name who acts, what they need and how to tell it worked. Inventory the host, verify releases and explain why installing the host tools precedes the generic documents and then the instance. Point to the tools’ host recipe, registry row, private entry, permission settings and hook registration as they become available (``prob:homes:first-estate-tools-setup-route`` in the tools backlog).
+
+Point to the linter’s export and import instructions. Show how to import labels and run privacy checks, render for each audience, prepare a simple face without importing the book and sign its first history. Show the watcher and the read and file operation together. Distinguish what can start locally from what needs a compute route. Follow the exchange of public keys and fingerprint checks through admission.
+
+Point to the worker launcher and its inputs. Once the launch question (`open:dispatch:host-launch-before-arrival`) is settled, work one fictional assignment through brief, read-back, authorization and expected result. For another loop see (`prob:docs:second-loop-in-a-shared-account`).
 
 Earlier status: OPEN — The public repositories give no path from nothing to a working estate in one account: tools, rulebook, instance, hooks and mail. This item holds the documents' part, and ``prob:homes:first-estate-tools-setup-route`` in the tools backlog the tools' part, the hooks' among it. Nothing says what one rendered rulebook's name and door name where several loops share an account, or where the rendered environment file goes when the person's global file is another's. That a face must not import the rulebook is said nowhere in so many words; only the audience rules imply it (`rule:architecture:audience-separation`). The mail habit, reading and moving a letter as one act with the inbox watcher, is spread over three documents.
 
@@ -320,6 +380,28 @@ Earlier status: OPEN — (2026-11-27, adopted statements, inactive operation) Th
 **OPEN.** The review grants (`rule:dispatch:review-preparation-and-correction-are-granted`) leave the source access route unspecified. (2026-11-27, question) A reviewer without network reads the loop’s capture and cannot send away text from it; network access can expose it to text contributed by anyone to a pull request. Before introducing a forge credential or network route, the concept asks what the reviewer needs that capture lacks and whether a wider capture is the simpler answer. The reader, properties and least mechanism are open; no networked review form is adopted.
 
 ### The root-full servers · `sec:genericbacklog:open-servers`
+
+**Open Question (Can a single loop use a dedicated machine?)** · `open:servers:whether-one-loop-needs-a-shared-instance`
+
+**OPEN.** The shared instance definition in (`sec:server:scope`) starts at two loops. Where can the first run routine checks under (`rule:server:server-first-computation`)? Who holds the operations profile, and what changes when a second loop joins?
+
+**Open Question (Who owns a compute node’s Git hub?)** · `open:servers:who-owns-a-nodes-git-hub`
+
+**OPEN.** The definition (`def:server:git-hub`) assigns ownership to management. The setup example in ``docs/root-full-server-setup.md`` initializes the bare repository under the owning home. Which identity creates it, controls its configuration and may update each reference? Check actual permissions and the transport boundary before reconciling the two accounts.
+
+**Problem (Follow one fictional server through admission)** · `prob:servers:the-example-registry-shows-a-filled-record`
+
+**OPEN.** The example registry (in ``docs/examples/servers.md``) shows selections. Carry one fictional record from handover through admission, with a time and evidence for each observation. Separate intended settings, installed state and exercised behavior. Include a failed probe, the resulting hold and the evidence that permits another attempt.
+
+**Problem (Check rescue before a first installation)** · `prob:servers:first-installation-rescue`
+
+**OPEN.** The setup guide calls for independent provider rescue (`proto:coreos:rescue`). List the console, image, staging and rehearsal tools to check before touching storage. Show where to turn when the provider supplies no rescue environment or it lacks a required tool. Explain which proof is missing, where to stop and what to obtain before retrying. Keep the required rescue test.
+
+**Problem (Compare a proposed server update with the running system)** · `prob:servers:compare-rendered-and-running-systems`
+
+**OPEN.** Extend the setup guide’s replay checks with a worked comparison. Diff each rendered file against its installed counterpart and list missing and extra files. Check modes as well as contents so a copied helper remains executable. Show how an inventory digest in every header obscures the substantive edits and compare a single installed manifest.
+
+Before applying the example, expand unit templates for every account and check the next boot’s ordering for cycles. A running system can already have reached the affected targets. Show which directories and limits must exist before helpers run, how to apply changes without disrupting other accounts and what still needs a restart to prove.
 
 **Problem (Seal the inventory and plan operator attendance)** · `prob:servers:seal-and-attendance`
 
