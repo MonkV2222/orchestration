@@ -63,7 +63,19 @@ Keep the source closed through acceptance on a second machine or spare. A second
 
 ## Test before setting a date · `sec:nodemove:rehearse`
 
-Walk the route on scaled guests with representative accounts in the intended execution contexts. Check substitutes against real tool output, including device identifiers and the text the journal adds before each message. Test both acceptance and refusal.
+Walk the route on scaled guests with representative accounts in the intended execution contexts. Check substitutes against real tool output, including device identifiers and the text the journal adds before each message. Test both acceptance and refusal. Mark human instructions separately, for example attaching the alternate drive. Give each executable row one command. Have another reader inspect programs and predictions before trials.
+
+**Example evidence sheet.** Fill in actual commands, dates, machines and verdicts from files. These predictions claim no execution.
+
+|Command to test|System and date|Expected result and evidence folder|
+|---------------|---------------|-----------------------------------|
+|Run original partition check during transient absence|Guest, date pending|False deletion reproduced in ``trial/old/``|
+|Run revised check on identical reset fixture|Guest, date pending|Unknown, writes blocked in ``trial/new/``|
+|Check root after intentional wrong boot|Guest, date pending|Refusal in ``trial/root/``|
+
+If the control misses the fault the correction remains unproved. Copy every file off-machine and compare digests. Mark untried actions explicitly. Check the revised program also accepts the intact fixture.
+
+After device events settle, compare two stable readings with the last completed action. Compare the table on disk with the kernel’s view even when both readings agree. Treat disappearance as unknown. Stop on disagreement or missing evidence.
 
 Exercise the [admission failure cases](proposals/persistent-node-storage.md) (`sec:persistentstorage:failure-rehearsal`) only on disposable guest storage. Interrupt each stage. Follow the recovery table through restored service. Recover an interrupted loader write with the rescue image and saved boot data. Disconnect during synchronization and find the running job again.
 
@@ -95,7 +107,7 @@ Call off the window if any tree exceeds its limit. Near a limit, proceed only if
 
 ## Close entry and prove the copy · `sec:nodemove:copy`
 
-Record how to restore services and access. Block updates and ordinary entry on the old system. Make these holds survive restart so writers cannot return after a reset. Keep recovery access open. Hold the mirror’s periodic check by its recorded unit name because it can occupy both drives for hours. Save the list of staged deployments. Finalization can be locked on some versions. A staged release can start at the next boot even with updates blocked. Remove pending deployments. Verify none remains. Stop sessions, managers, containers and service writers. Check private mount namespaces for mounts left after unmounting.
+Record how to restore services and access. Block updates and ordinary entry on the old system. Make these holds survive restart so writers cannot return after a reset. Keep recovery access open. Hold the mirror’s periodic check by its recorded unit name because it can occupy both drives for hours. Save the list of staged deployments. Finalization can be locked on some versions. A staged release can start at the next boot even with updates blocked. Remove pending deployments. Verify none remains. Stop sessions, managers, containers and service writers. See [busy arrays](coreos/frictions.md) before assuming an unmount released a device. Check private mount namespaces for mounts left after unmounting.
 
 Before destructive work, verify stable device paths, serials, geometry, array membership and live mounts. Kernel drive names can change across starts. On a running mirror check member agreement, health and synchronization. Investigate unexpected changes in event counts. A clean transition can lower a counter, so yesterday’s value is no floor.
 
@@ -139,7 +151,7 @@ With a spare drive, keep the old drive intact and go to reopening.
 
 **Before erasure**, verify that no reset or restart timer is armed. Match protected source counters exactly to the current signed acceptance. Verify losses, target identity, absent source mounts and remaining staffed time. Stop on any mismatch. Confirm both kernels and tools match the rescue trial. Prove the surviving drive alone leads to the new system (`rule:server:next-recovery-route`). Read back its boot code and entries, redirect any that still select old and verify again. Confirm rescue coverage through final restart. Sign for loss of the old system. Persist the point of no return before the first destructive write. After that mark, repair forward only.
 
-Preserve the boot code during repartitioning. Read the partition verifier’s diagnostics before joining the drive because a successful exit can accompany a damaged table. Wait for every mirror to finish synchronization. Verify any staged copies at their final destinations.
+Preserve the boot code during repartitioning. Read the partition verifier’s diagnostics before joining the drive because a successful exit can accompany a damaged table. Repeat the disk and kernel comparison after any [partition refresh](coreos/frictions.md). Wait for every mirror to finish synchronization. Verify any staged copies at their final destinations.
 
 Read back code and entries on both drives. Check that each leads to the new system.
 

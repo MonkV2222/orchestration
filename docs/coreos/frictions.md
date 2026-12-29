@@ -33,6 +33,8 @@ Global ``Enforcing`` does not show whether an exercised domain is permissive. In
 
 **Busy arrays.** An unmount can leave a private mount in a service namespace. Identify the holding unit before stopping anything. A nested mount under `/boot` can keep the array busy.
 
+**Stale partition view.** Linux can refuse a whole-table reread while another partition is busy. Compare the on-disk boundaries with the kernel’s start and length in matching units. Stop writes on disagreement. On disposable storage rehearse refreshing just the changed partition. Verify the disk identity, table, partition number, absence of users and dependent mappings, and syntax for the installed tools. Only for that inactive partition, remove the kernel mapping with ``partx -d --nr N DISK`` and add it from disk with ``partx -a --nr N DISK``. Stop on either failure. Let device processing settle and compare both views again twice before use. A missing device node alone cannot prove deletion.
+
 **Partition checks.** Read all of `sgdisk -v` before accepting a table. A zero exit and `No problems found.` can accompany `Backup header: ERROR`. Stop on any reported fault.
 
 **Hint (Missing policy utilities)** · `hint:coreos:policy-utilities`
