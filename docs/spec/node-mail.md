@@ -6,7 +6,7 @@ This part owns the correspondence contract among registered accounts of one root
 
 ## Scope and account names · `sec:nodemail:service-scope`
 
-These statements bind a node that provides the node-local mail service. They require no estate to provide one and assert no installed implementation. Adoption defines the contract, not permission to deploy. An implementation lands only through the trusted final gate (`inv:architecture:trusted-final-gate`). The service's access to correspondence grants no general access to a loop's private workspace (`inv:server:per-loop-isolation`). Eligibility for mail registration does not require every system or non-login account to receive a mailbox. Service access, lifecycle representation and recovery mechanisms belong to their design and deployment evidence, not to an inferred extension of the host protocol.
+These statements bind a node that provides the node-local mail service. They require no estate to provide one and assert no installed implementation. Adoption defines the contract, not permission to deploy. An implementation lands only through the trusted final gate (`inv:architecture:trusted-final-gate`). The service's access to correspondence grants no general access to a loop's private surfaces (`inv:server:per-loop-isolation`). Eligibility for mail registration does not require every system or non-login account to receive a mailbox. Service access, lifecycle representation and recovery mechanisms belong to their design and deployment evidence, not to an inferred extension of the host protocol.
 
 **Definition (Node address)** · `def:nodemail:address`
 

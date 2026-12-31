@@ -31,7 +31,7 @@ Each increment is a small idempotent shell script kept in git, with a header nam
 **Register (Increment order)** · `reg:coreos:increment-order`
 
 1. Identities and SELinux (`sec:coreos:identities`).
-2. Workspaces (`sec:coreos:workspaces`).
+2. Shared project directories (`sec:coreos:workspaces`).
 3. Restic backups (`sec:coreos:backups`).
 4. PostgreSQL archiving and recovery (`sec:coreos:postgres`).
 5. Object storage and analytics (`sec:coreos:datastores`).
@@ -81,7 +81,7 @@ systemctl add-wants multi-user.target network-online.target
 # data layout, closed to staff accounts
 install -d -m 0751 /var/lib/example               # application-data parent; no loop hubs or lanes here
 install -d -m 0750 /var/lib/example/prod /var/lib/example/releases
-# Per-loop working copies and hubs stay in the account home.
+# Per-loop working copies and hubs stay in the account home, their registered place (`rule:environment:standard-locations`).
 install -d -m 0750 -o example-agent-1 -g example-agent-1 /var/home/example-agent-1/git /var/home/example-agent-1/loops
 loginctl enable-linger example-ops
 ```
@@ -94,15 +94,15 @@ In the fictional replica rehearsal the script takes 20 s, including a 15 s polic
 
 The fictional friction history includes later rpm-ostree connection and labelled-port rules; those are not baseline additions. The baseline uses the system-context rpm-ostree route and adds only a separately justified policy change. `semodule -i` replaces a module by name: reinstall the whole module, not only newly added rules (`tab:coreos:fcos-frictions`).
 
-## Workspaces · `sec:coreos:workspaces`
+## Shared project directories · `sec:coreos:workspaces`
 
-**Setup (Shared workspace layout)** · `setup:coreos:workspace-layout`
+**Setup (Shared project layout)** · `setup:coreos:workspace-layout`
 
 The fictional shared-project scenario used root-only mode 0750 `prod` and `releases` below `/var/lib/example`, a mode 0751 parent allowing traversal without listing, and mode 0755 `workspaces`. Each `/var/lib/example/workspaces/<project>` used a shared group, setgid and a default ACL. Without that ACL, illustrated new files were 0644 and another group member could not write them. A shared clone also needed a `safe.directory` entry in each participating account’s global Git configuration to avoid dubious-ownership rejection. This is optional collaborative application data, not a loop hub or lane checkout: the root-full recipe keeps those under the owning home at mode 0750. Never share a loop's credentials, mutable toolchain, Cargo target or lane working tree through this layout.
 
 **Warning (Owning a var_lib_t directory does not make it writable)** · `warn:coreos:workspace-labels`
 
-`staff_t` could not write a `var_lib_t` directory even when the account owned it. The FCOS workaround assigned `user_home_t` persistently to worker workspaces by adding a local file-context entry, running `semodule -B` and then `restorecon`. The estate instead keeps loop data in homes (`sec:confinedadmin:the-filesystem-is-typed-loop-data-lives-in-homes`); this shared-project layout does not replace per-loop isolation (`inv:server:per-loop-isolation`).
+`staff_t` could not write a `var_lib_t` directory even when the account owned it. The FCOS workaround assigned `user_home_t` persistently to shared project directories by adding a local file-context entry, running `semodule -B` and then `restorecon`. The estate instead keeps loop data in homes (`sec:confinedadmin:the-filesystem-is-typed-loop-data-lives-in-homes`); this shared-project layout does not replace per-loop isolation (`inv:server:per-loop-isolation`).
 
 ## User managers · `sec:coreos:user-managers`
 
@@ -112,7 +112,7 @@ Each agent, development and pilot-worker account receives `staff_u`, no sudo, se
 
 **Observation (Pilot account acceptance)** · `obs:coreos:pilot-acceptance`
 
-The fictional pilot worker reports `staff_t`, sudo requires a password, and access to `prod/` and other homes is denied. It can write its workspace and mount it in a container. A rootless container starts in 6 s including its image pull; its `CPUQuota=400%` permits four CPU equivalents. Replica reboot takes 25 s with zero AVC denials.
+The fictional pilot worker reports `staff_t`, sudo requires a password, and access to `prod/` and other homes is denied. It can write its shared project directory and mount it in a container. A rootless container starts in 6 s including its image pull; its `CPUQuota=400%` permits four CPU equivalents. Replica reboot takes 25 s with zero AVC denials.
 
 **Listing (Manage a user unit as its user)** · `listing:coreos:user-manager-command`
 

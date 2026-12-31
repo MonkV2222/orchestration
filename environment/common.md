@@ -8,7 +8,7 @@ This specification carries common environment rules for top-level sessions and t
 
 **Notation (Labels)** · `ntn:environment:labels`
 
-A label has form ``kind:area:slug``: its kind names the statement's form, its area names the subject, and its slug identifies the statement within that kind and area. A mint appears once in the tree in single backticks after its heading; a citation appears in parentheses with single backticks; a plain mention uses double backticks. Find a rule by searching the tree for its label, including the mint and every citation, rather than paraphrasing it: a paraphrase drifts from the text it recalls, while a label stays fixed and the linter checks that each label is minted once and each citation resolves. The kinds a label may carry, each with its environment name and what it marks, form the kind registry (`rec:kinds:environment-kind-registry`), installed at `~/.local/share/orchestration/adr/011-environment-kinds.md`; a kind is taken from that registry by what the statement is, never coined for the occasion.
+A label has form ``kind:area:slug``: its kind names the statement's form, its area names the subject, and its slug identifies the statement within that kind and area. A mint appears once in the tree in single backticks after its heading; a citation appears in parentheses with single backticks; a plain mention uses double backticks. Find a rule by its label, never by a paraphrase, which drifts. The linter checks that each mint is unique and each citation resolves. The kinds a label may carry, each with its environment name and what it marks, form the kind registry (`rec:kinds:environment-kind-registry`), installed at `~/.local/share/orchestration/adr/011-environment-kinds.md`; a kind is taken from that registry by what the statement is, never coined for the occasion.
 
 **Principle (Timeless on its merits)** · `prin:environment:timeless-on-its-merits`
 
@@ -39,6 +39,10 @@ A Markdown paragraph is one line, and so is each list item and table row; the vi
 **Rule (Home paths are written from the tilde)** · `rule:environment:home-paths-from-tilde`
 
 A committed document writes a path under the host account's home from `~`, never from the filesystem root: the root spelling ties the document to one machine and publishes an account name, while `~` follows the home when it moves. In prose `~` is always the host account's home, whatever home the reader's own shell has. What is run or parsed is written so that it resolves to the home it means: a command writes `~`, or `$HOME` inside quotes, for the home of the account that runs it, and a file that a program reads writes `~` only where that program expands it, the installation supplying the path otherwise. Where neither form resolves, as for a permission rule matched as written, and in prose for a home outside the host account's, the path is absolute, with a placeholder for an account name that the document's own subject does not already make public. A path outside every home is simply absolute.
+
+**Rule (Standard locations)** · `rule:environment:standard-locations`
+
+Look up new places by purpose in `~/.local/share/orchestration/operations.md` (`tab:oper:unix-locations`). Host bases: settings `~/.config`, data `~/.local/share`, logs and state `~/.local/state`, cache `~/.cache`. Records with several owners go under `~/.var`, a loop's in `~/.var/loops/LOOP`. Without XDG use the system's place or ask. Repositories are not cache except host worker trees (`rule:dispatch:host-removal-authority`). Spell out or register shared paths; never derive them from the reader's environment. Persistent nodes keep irreplaceable data in declared durable storage. Specific rules and registered, person-chosen, harness or reader-fixed paths prevail.
 
 **Convention (Default human presentation format)** · `conv:environment:default-human-presentation-format`
 
@@ -78,7 +82,7 @@ A tool is first looked for on the `PATH` of an existing toolbox and used directl
 
 **Rule (Face instructions)** · `rule:environment:face-instructions-agents-md`
 
-A loop's face carries its instructions in ``AGENTS.md``, which Codex, Claude and Antigravity read, with no vendor-named instruction file beside it. One source prevents divergent instructions between harnesses. Dispatched workers receive their own brief and charter rather than the face's instructions (`pref:environment:audience`).
+A loop's face, the directory where its top-level session starts, carries its instructions in ``AGENTS.md``, which Codex, Claude and Antigravity read, with no vendor-named instruction file beside it. One source prevents divergent instructions between harnesses. Dispatched workers receive their own brief and charter rather than the face's instructions (`pref:environment:audience`).
 
 **Rule (Loop memory home)** · `rule:environment:loop-memory-home`
 
@@ -86,6 +90,6 @@ A loop's automatic session memory lives in ``memory/`` in its loop home, beside 
 
 **Rule (Loop notes home)** · `rule:environment:loop-notes-home`
 
-A loop keeps session-owned notes at mode 0700 in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its launch face. The face’s tracked files are specified by (`rule:oper:face-history`). Workers keep their task evidence in the workspace granted by their brief, not in the session's memory or face.
+A loop keeps session-owned notes at mode 0700 in ``notes/`` in its loop home; notes owned by the loop uid belong in its private tier, in ``private/notes/`` or its private repository. Placement follows the reader's access and keeps durable notes with the loop instead of mixing them into its face. The face’s tracked files are specified by (`rule:oper:face-history`). Workers keep their task evidence in their assigned worker tree or, for an in-harness subagent, the place its brief allows, not in the session's memory or face.
 
 {{overlay:sec:environment:instance-profile}}

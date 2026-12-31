@@ -18,7 +18,7 @@ This division fixes the representation and safety rules shared by both machines.
 
 A hook machine is a total transition from one event, prior owned state, and evaluation-time observation to exactly one terminal semantic verdict and a finite ordered effect list. A verdict is either allow or block. An allow may carry no response, additional context for the intended agent, or a user-directed system message. A block carries one agent-directed reason. Effects may inspect declared inputs, replace hook-owned state, rotate a snapshot, append a redacted log record, or wait for one specified retry.
 
-Totality applies to the complete input domain, not only to valid harness events. Rejection, disablement, refusal, and internal failure are ordinary terminal paths. A process adapter encodes the semantic verdict in the harness-owned hook JSON mode; graph evaluation itself must not invent a workspace report, a worker message, or a second verdict.
+Totality applies to the complete input domain, not only to valid harness events. Rejection, disablement, refusal, and internal failure are ordinary terminal paths. A process adapter encodes the semantic verdict in the harness-owned hook JSON mode; graph evaluation itself must not invent a report file in the project, a worker message, or a second verdict.
 
 **Signature (Hook event)** · `sig:hooks:hook-event`
 
@@ -150,7 +150,7 @@ Audience refusal is output-free allow and creates no session state, snapshot, or
 
 **Rule (Disable precedence)** · `rule:hooks:disable-precedence`
 
-The injection toggle is enabled by absence: injection is disabled when either the global disable flag or the current project's disable flag exists. The project flag uses the folded project root resolved by the same rule as the heartbeat toggle (`rule:hooks:per-project-heartbeat-toggle`), while the persisted session record keeps the raw payload working directory. The toggle command's project `off` operation creates that flag and `on` removes it; the global form does the same for the single global flag. Status reports both scopes, and the effective state is off if either one is off.
+The injection toggle is enabled by absence: injection is disabled when either the global disable flag or the current project's disable flag exists. The project flag uses the folded project root resolved by the same rule as the heartbeat toggle (`rule:hooks:per-project-heartbeat-toggle`), while the persisted session record keeps the working directory from the raw payload. Neither value need equal the loop's face (`def:oper:face`). The toggle command's project `off` operation creates that flag and `on` removes it; the global form does the same for the single global flag. Status reports both scopes, and the effective state is off if either one is off.
 
 Disablement is evaluated after event acceptance and before audience classification, rulebook metadata, session state, snapshot, or transcript access. It returns output-free allow without logging an injection refusal. Changing a flag affects the next invocation and does not rewrite an existing session record or remove a marker already in context.
 

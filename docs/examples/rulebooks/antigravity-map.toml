@@ -5,4 +5,5 @@ kind = "render"
 parts = [{ base = "environment/common.md", overlay = "docs/examples/rulebooks/environment.md" }, { base = "environment/antigravity.md", overlay = "docs/examples/rulebooks/antigravity.md" }]
 destination = "AGENTS.md"
 mode = "0644"
-max_bytes = 24000
+# Margin below a measurement; see README.md before raising.
+max_bytes = 23000

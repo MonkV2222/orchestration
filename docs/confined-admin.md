@@ -69,7 +69,7 @@ This historical example assumes direct SSH. For a boxed worker use the provision
 ```
 # 1. Inside the loop’s private entry, generate the key. Give only the
 #    public half to the owner for admission to the loop’s server account.
-install -d -m 700 "${CODEX_HOME:?set a private loop home}/keys"
+install -d -m 700 "${CODEX_HOME:?set a directory in the private tier}/keys"
 ssh-keygen -t ed25519 -N '' -C LOOP-worker -f "$CODEX_HOME/keys/SERVER_ed25519"
 cat "$CODEX_HOME/keys/SERVER_ed25519.pub"
 # 2. Supply authentication through the provisioned loop entry.
