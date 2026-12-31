@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-31
+
 ### Fixed
 
 - The contributing guide said both public branches moved at release time. Base your proposed change on `development`, which advances after each checked change. Only `main` waits for a release.
@@ -407,7 +409,8 @@ Compatibility: the installed transport and its transport-dependent launch, gate 
 - Installation maps and fictional instance templates under `docs/examples/`.
 - GPL-3.0-or-later code and configuration and CC0-1.0 documents, with no backwards compatibility before 1.0.
 
-[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/coraxloop/orchestration/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/coraxloop/orchestration/compare/v0.11.2...v0.12.0
 [0.11.2]: https://github.com/coraxloop/orchestration/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/coraxloop/orchestration/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/coraxloop/orchestration/compare/v0.10.2...v0.11.0
