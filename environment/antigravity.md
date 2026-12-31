@@ -4,7 +4,7 @@ Reading order and parent: (`spec:environment:global-project-environment`).
 
 **Preamble (Antigravity audience)** · `pref:environment:antigravity-audience`
 
-Antigravity sessions run natively on the host. The standalone global file ``~/.gemini/AGENTS.md`` combines the common specification and this specification for top-level sessions using the host account's default ``~/.gemini`` home and their in-harness subagents. Keep no second global rule file beside it. Registered orchestration sessions receive their separate policy through ``SessionStart`` and ``PreInvocation`` hooks. Isolated worker homes receive their brief and charter, not this global file (`pref:environment:audience`).
+Antigravity sessions run natively on the host. The standalone global file ``~/.gemini/AGENTS.md`` combines the common specification and this specification for top-level sessions using the host account's default ``~/.gemini`` home and their in-harness subagents. Keep no second global rule file beside it. Registered orchestration sessions receive their separate policy through ``SessionStart`` and ``PreInvocation`` hooks.
 
 The Antigravity profile (``sec:environment:antigravity-profile``) supplies the session's execution environment and instance settings.
 

@@ -64,7 +64,7 @@ This repository's generic install supplies text resources for direct use without
 
 **Table (Locations on systems that follow XDG)** · `tab:oper:unix-locations`
 
-These are the defaults for (`reg:oper:placement-purposes`) on systems that follow the XDG Base Directory Specification. macOS has places of its own. PRODUCT stands for the product name. The account column shows the host account's defaults. Use each account's own bases. The machine column is for a product installed under `/usr/local`. A service set up through the system's service manager keeps its files where that system expects them, such as `/etc` and `/var/lib`. A distribution package uses its distribution's directories and service conventions in place of the machine column. An account's own files stay in the account column.
+These are the defaults for (`reg:oper:placement-purposes`) on systems that follow the XDG Base Directory Specification. Elsewhere, as on macOS, use the system's own place or ask the person if there is none. PRODUCT stands for the product name. The account column shows the host account's defaults. Use each account's own bases. The machine column is for a product installed under `/usr/local`. A service set up through the system's service manager keeps its files where that system expects them, such as `/etc` and `/var/lib`. A distribution package uses its distribution's directories and service conventions in place of the machine column. An account's own files stay in the account column.
 
 |Purpose|One account|The machine, installed locally|
 |-------|-----------|------------------------------|
@@ -85,7 +85,13 @@ These are the defaults for (`reg:oper:placement-purposes`) on systems that follo
 |Runtime|`XDG_RUNTIME_DIR` for login-lived files, otherwise the service's runtime directory|`/run/PRODUCT` for the service lifetime|
 |Delivery|Recipient's chosen place|Recipient's chosen place|
 
-The XDG Base Directory Specification 0.8 describes account bases, runtime storage and local commands. This repository chooses `~/.local/lib`, `~/.local/share/doc` and `~/.local/src` by analogy with their machine counterparts and `~/.var` by analogy with `/var`. The subdivisions of `/var/local` and the placement of licences with documentation are this repository's own choices. Use the build's configured directories where supplied. Keep personal documents where their owner chooses.
+The XDG Base Directory Specification 0.8 describes account bases, runtime storage and local commands. This repository chooses `~/.local/lib`, `~/.local/share/doc` and `~/.local/src` by analogy with their machine counterparts. The subdivisions of `/var/local` and the placement of licences with documentation are this repository's own choices. Use the build's configured directories where supplied. Keep personal documents where their owner chooses.
+
+Lasting records whose parts belong to several accounts have no single base. On XDG systems this layout groups them under `~/.var`, the home's counterpart of `/var`. A loop home, `~/.var/loops/LOOP`, keeps its loop's lasting records, whoever owns each part. The home the loop enters has its own bases. Outside such a record, a collection one account owns whole stays out of `~/.var`, however many accounts read it.
+
+On a persistent node, data that cannot be rebuilt or fetched again goes in the durable directory the registry declares, whatever its name (`req:server:durable-data-in-declared-directory`).
+
+A more specific rule or a registered place, such as a runs root, comes first. So does a place that a person chooses for their own work, a harness keeps for itself or a program fixes for a file it reads.
 
 With the same directory choices installed files have the same relative names below `~/.local` and `/usr/local`. Changing scope also requires matching installation destinations, ownership and reader paths.
 

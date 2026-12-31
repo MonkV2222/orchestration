@@ -8,7 +8,7 @@ This specification carries common environment rules for top-level sessions and t
 
 **Notation (Labels)** · `ntn:environment:labels`
 
-A label has form ``kind:area:slug``: its kind names the statement's form, its area names the subject, and its slug identifies the statement within that kind and area. A mint appears once in the tree in single backticks after its heading; a citation appears in parentheses with single backticks; a plain mention uses double backticks. Find a rule by searching the tree for its label, including the mint and every citation, rather than paraphrasing it: a paraphrase drifts from the text it recalls, while a label stays fixed and the linter checks that each label is minted once and each citation resolves. The kinds a label may carry, each with its environment name and what it marks, form the kind registry (`rec:kinds:environment-kind-registry`), installed at `~/.local/share/orchestration/adr/011-environment-kinds.md`; a kind is taken from that registry by what the statement is, never coined for the occasion.
+A label has form ``kind:area:slug``: its kind names the statement's form, its area names the subject, and its slug identifies the statement within that kind and area. A mint appears once in the tree in single backticks after its heading; a citation appears in parentheses with single backticks; a plain mention uses double backticks. Find a rule by its label, never by a paraphrase, which drifts. The linter checks that each mint is unique and each citation resolves. The kinds a label may carry, each with its environment name and what it marks, form the kind registry (`rec:kinds:environment-kind-registry`), installed at `~/.local/share/orchestration/adr/011-environment-kinds.md`; a kind is taken from that registry by what the statement is, never coined for the occasion.
 
 **Principle (Timeless on its merits)** · `prin:environment:timeless-on-its-merits`
 
@@ -42,15 +42,7 @@ A committed document writes a path under the host account's home from `~`, never
 
 **Rule (Standard locations)** · `rule:environment:standard-locations`
 
-Place a file by its purpose. `~/.local/share/orchestration/operations.md` gives the purposes (`reg:oper:placement-purposes`) and their locations (`tab:oper:unix-locations`). Where the XDG Base Directory Specification 0.8 applies, each account has its own bases. Host defaults are `~/.config` for settings, `~/.local/share` for data, `~/.local/state` for logs and other state and `~/.cache` for files safe to delete at any time. Elsewhere, as on macOS, use the system's own place or ask the person if there is none.
-
-A repository can hold the only copy of a ref, so it is not cache. Host worker trees are the stated exception (`rule:dispatch:host-removal-authority`). Write out or register paths several accounts need and never derive them from the reader's environment.
-
-Lasting records whose parts belong to several accounts have no single base. On XDG systems this layout groups them under `~/.var`, the home's counterpart of `/var`. A loop home, `~/.var/loops/LOOP`, keeps its loop's lasting records, whoever owns each part. The home the loop enters has its own bases. Outside such a record, a collection one account owns whole stays out of `~/.var`, however many accounts read it.
-
-On a persistent node, data that cannot be rebuilt or fetched again goes in the durable directory the registry declares, whatever its name (`req:server:durable-data-in-declared-directory`).
-
-A more specific rule or a registered place, such as a runs root, comes first. So does a place that a person chooses for their own work, a harness keeps for itself or a program fixes for a file it reads.
+Look up new places by purpose in `~/.local/share/orchestration/operations.md` (`tab:oper:unix-locations`). Host bases: settings `~/.config`, data `~/.local/share`, logs and state `~/.local/state`, cache `~/.cache`. Records with several owners go under `~/.var`, a loop's in `~/.var/loops/LOOP`. Without XDG use the system's place or ask. Repositories are not cache except host worker trees (`rule:dispatch:host-removal-authority`). Spell out or register shared paths; never derive them from the reader's environment. Persistent nodes keep irreplaceable data in declared durable storage. Specific rules and registered, person-chosen, harness or reader-fixed paths prevail.
 
 **Convention (Default human presentation format)** · `conv:environment:default-human-presentation-format`
 

@@ -129,7 +129,7 @@ Check the contract against both an empty host and a conversion blocked by an unr
 
 **Problem (Exercise each rulebook with a declared size bound)** · `prob:build:all-bounded-renders`
 
-**OPEN.** The focused test in ``tests/test_rulebook_render.py`` selects only the orchestration book at 9,500 bytes. The Antigravity example also declares a bound of 24,000 bytes. Exercise each bounded target with its own overlays and limit. Report byte counts and headroom, then check refusal one byte below the measured size and absence of published output. Repeat with an external instance before relying on its fit.
+**OPEN.** The focused test in ``tests/test_rulebook_render.py`` selects only the orchestration book at 9,500 bytes. The Antigravity example also declares a bound. Exercise each bounded target with its own overlays and limit. Report byte counts and headroom, then check refusal one byte below the measured size and absence of published output. Repeat with an external instance before relying on its fit.
 
 **Problem (Install the example instance)** · `prob:build:the-instance-template-installs`
 
